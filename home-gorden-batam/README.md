@@ -59,6 +59,7 @@ Seluruh konten website disimpan di dalam kode (`src/data/` dan `src/lib/config.t
      - `NEXT_PUBLIC_SITE_URL="https://gordeninteriorbatam.web.id"`
    - Detail alamat, jam operasional, dan link sosial media dapat diedit langsung di [`src/lib/config.ts`](src/lib/config.ts).
    - Seluruh pembuatan tautan WhatsApp terpusat di [`src/lib/whatsapp.ts`](src/lib/whatsapp.ts) melalui fungsi `buildWhatsAppLink()`.
+   - Kotak tanya dengan pratinjau chat WhatsApp: [`src/components/WaComposer.tsx`](src/components/WaComposer.tsx) (produk, kategori, galeri, area, FAQ) dan `WhatsAppBuilder.tsx` (beranda); tampilan chat-nya di `WaChatPreview.tsx`, topiknya di `whatsapp.ts`.
 
 2. **Mengubah atau Menambah Jenis Produk (`/produk` & `/produk/[slug]`)**
    - Edit [`src/data/products.ts`](src/data/products.ts).

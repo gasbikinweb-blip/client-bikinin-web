@@ -28,7 +28,7 @@ export default function BlindsWallpaperPage() {
       description={description}
       categories={['blinds', 'wallpaper-aksesoris']}
       photoFilters={['Blinds', 'Wallpaper']}
-      waMessage={`Halo ${siteConfig.name}, saya mau tanya blinds / wallpaper dan jadwal survei gratis.`}
+      waIntro="saya mau tanya blinds / wallpaper."
     />
   );
 }

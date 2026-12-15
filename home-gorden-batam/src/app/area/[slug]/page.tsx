@@ -4,11 +4,11 @@ import { notFound } from 'next/navigation';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { JsonLd } from '@/components/JsonLd';
 import { ProductLinkCard } from '@/components/ProductLinkCard';
-import { WhatsAppButton } from '@/components/WhatsAppButton';
+import { WaComposer } from '@/components/WaComposer';
 import { areaHeadline, getAllAreas, getAreaBySlug } from '@/data/areas';
 import { getProductBySlug, type Product } from '@/data/products';
 import { siteConfig } from '@/lib/config';
-import { areaMessage } from '@/lib/whatsapp';
+import { generalTopics } from '@/lib/whatsapp';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -101,9 +101,13 @@ export default async function AreaPage({ params }: Props) {
           </h1>
           <p className="mt-6 leading-relaxed text-foreground/90">{area.intro}</p>
 
-          <WhatsAppButton message={areaMessage(area.name)} className="mt-8">
-            Minta Survei Gratis di {area.name}
-          </WhatsAppButton>
+          <WaComposer
+            title={`Minta survei gratis di ${area.name}`}
+            intro="saya ingin bertanya tentang pemasangan gorden."
+            topics={generalTopics}
+            area={`Kec. ${area.name}, Batam`}
+            className="mt-8"
+          />
 
           <h2 className="mt-14 font-serif text-2xl font-semibold">
             Kelurahan &amp; Kawasan yang Kami Layani

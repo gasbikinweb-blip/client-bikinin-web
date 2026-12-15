@@ -2,14 +2,15 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Breadcrumb } from './Breadcrumb';
-import { ArrowIcon } from './icons';
+import { ArrowIcon, WhatsAppIcon } from './icons';
 import { JsonLd } from './JsonLd';
 import { ProductLinkCard } from './ProductLinkCard';
 import { SectionHeading } from './SectionHeading';
-import { WhatsAppButton } from './WhatsAppButton';
+import { WaComposer } from './WaComposer';
 import { type CategorySlug, getAllProducts, getCategory } from '@/data/products';
 import { latestDate, type ProjectFilterCategory, projects } from '@/data/projects';
 import { siteConfig } from '@/lib/config';
+import { generalTopics } from '@/lib/whatsapp';
 
 type Props = {
   path: string;
@@ -19,7 +20,8 @@ type Props = {
   description: string;
   categories: readonly CategorySlug[];
   photoFilters: readonly ProjectFilterCategory[];
-  waMessage: string;
+  /** Kalimat pembuka pesan WhatsApp setelah "Halo <nama toko>," */
+  waIntro: string;
 };
 
 export function CategoryLanding({
@@ -30,7 +32,7 @@ export function CategoryLanding({
   description,
   categories,
   photoFilters,
-  waMessage,
+  waIntro,
 }: Props) {
   const all = getAllProducts();
   // Foto pemasangan asli (bukan ilustrasi) yang sesuai kategori, terbaru dulu
@@ -68,9 +70,13 @@ export function CategoryLanding({
         <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: crumb }]} />
         <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading as="h1" eyebrow={eyebrow} title={title} description={description} />
-          <WhatsAppButton message={waMessage} className="shrink-0">
+          <a
+            href="#tanya"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-accent-strong px-6 py-3 text-sm font-semibold tracking-wide text-background transition-opacity hover:opacity-90"
+          >
+            <WhatsAppIcon className="size-5 shrink-0" />
             Survei &amp; Ukur Gratis
-          </WhatsAppButton>
+          </a>
         </div>
 
         {categories.map((slug) => {
@@ -140,6 +146,13 @@ export function CategoryLanding({
             </ul>
           </section>
         )}
+
+        <WaComposer
+          title="Tanya atau minta survei"
+          intro={waIntro}
+          topics={generalTopics}
+          className="mx-auto mt-20 max-w-2xl"
+        />
       </div>
     </section>
   );

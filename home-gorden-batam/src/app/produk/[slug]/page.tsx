@@ -4,11 +4,12 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { JsonLd } from '@/components/JsonLd';
 import { ProductGallery } from '@/components/ProductGallery';
 import { ProductLinkCard } from '@/components/ProductLinkCard';
-import { WhatsAppButton } from '@/components/WhatsAppButton';
+import { WaComposer } from '@/components/WaComposer';
+import { WhatsAppIcon } from '@/components/icons';
 import { getAllProducts, getCategory, getProductBySlug } from '@/data/products';
 import { siteConfig } from '@/lib/config';
 import { formatPrice } from '@/lib/format';
-import { productMessage } from '@/lib/whatsapp';
+import { productTopics } from '@/lib/whatsapp';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -103,10 +104,10 @@ export default async function ProductPage({ params }: Props) {
             ]}
           />
 
-          <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
             <ProductGallery images={product.images} />
 
-            <div>
+            <div className="min-w-0">
               <p className="text-[11px] font-semibold tracking-[0.28em] text-muted uppercase">
                 {category.name}
               </p>
@@ -116,9 +117,13 @@ export default async function ProductPage({ params }: Props) {
               <p className="mt-4 text-lg text-foreground/90">{product.shortSummary}</p>
               <p className="mt-4 text-sm leading-relaxed text-muted">{product.description}</p>
 
-              <WhatsAppButton message={productMessage(product)} className="mt-8">
+              <a
+                href="#tanya"
+                className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent-strong px-6 py-3 text-sm font-semibold tracking-wide text-background transition-opacity hover:opacity-90"
+              >
+                <WhatsAppIcon className="size-5 shrink-0" />
                 Minta Survei &amp; Penawaran
-              </WhatsAppButton>
+              </a>
 
               <h2 className="mt-12 font-serif text-2xl font-semibold">Keunggulan</h2>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted marker:text-accent">
@@ -148,6 +153,14 @@ export default async function ProductPage({ params }: Props) {
                   </div>
                 ))}
               </dl>
+
+              <WaComposer
+                title="Tanya produk ini"
+                intro={`saya tertarik dengan ${product.name}.`}
+                topics={productTopics}
+                link={url}
+                className="mt-10"
+              />
             </div>
           </div>
         </div>

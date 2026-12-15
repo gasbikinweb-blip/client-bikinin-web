@@ -3,9 +3,11 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { JsonLd } from '@/components/JsonLd';
 import { ProjectGallery } from '@/components/ProjectGallery';
 import { SectionHeading } from '@/components/SectionHeading';
-import { WhatsAppButton } from '@/components/WhatsAppButton';
+import { WaComposer } from '@/components/WaComposer';
+import { WhatsAppIcon } from '@/components/icons';
 import { latestProjects, projects } from '@/data/projects';
 import { siteConfig } from '@/lib/config';
+import { generalTopics } from '@/lib/whatsapp';
 
 const title = 'Galeri Pemasangan Gorden & Blinds di Batam';
 const description =
@@ -65,12 +67,13 @@ export default function GaleriPage() {
             title="Hasil Pemasangan Asli di Batam"
             description={description}
           />
-          <WhatsAppButton
-            message={`Halo ${siteConfig.name}, saya lihat galeri pemasangan dan ingin model serupa. Boleh jadwal survei gratis?`}
-            className="shrink-0"
+          <a
+            href="#tanya"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-accent-strong px-6 py-3 text-sm font-semibold tracking-wide text-background transition-opacity hover:opacity-90"
           >
+            <WhatsAppIcon className="size-5 shrink-0" />
             Mau Model Seperti Ini
-          </WhatsAppButton>
+          </a>
         </div>
 
         {latestProjects.length > 0 && (
@@ -83,6 +86,13 @@ export default function GaleriPage() {
         <div className="mt-12">
           <ProjectGallery />
         </div>
+
+        <WaComposer
+          title="Mau model seperti di galeri?"
+          intro="saya lihat galeri pemasangan dan ingin model serupa."
+          topics={generalTopics}
+          className="mx-auto mt-20 max-w-2xl"
+        />
       </div>
     </section>
   );

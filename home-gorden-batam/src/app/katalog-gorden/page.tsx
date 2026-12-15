@@ -28,7 +28,7 @@ export default function KatalogGordenPage() {
       description={description}
       categories={['gorden-vitrase']}
       photoFilters={['Gorden', 'Vitrase']}
-      waMessage={`Halo ${siteConfig.name}, saya mau tanya katalog gorden & vitrase dan jadwal survei gratis.`}
+      waIntro="saya mau tanya gorden & vitrase."
     />
   );
 }

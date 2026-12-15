@@ -4,9 +4,10 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { PlusIcon } from '@/components/icons';
 import { JsonLd } from '@/components/JsonLd';
 import { SectionHeading } from '@/components/SectionHeading';
-import { WhatsAppButton } from '@/components/WhatsAppButton';
+import { WaComposer } from '@/components/WaComposer';
 import { faqs } from '@/data/faq';
 import { siteConfig } from '@/lib/config';
+import { generalTopics } from '@/lib/whatsapp';
 
 const title = 'FAQ Pemasangan Gorden & Blinds di Batam';
 const description =
@@ -72,8 +73,14 @@ export default function FaqPage() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center gap-3">
-          <WhatsAppButton>Tanya Langsung via WhatsApp</WhatsAppButton>
+        <WaComposer
+          title="Belum ketemu jawabannya?"
+          intro="saya ingin bertanya tentang gorden."
+          topics={generalTopics}
+          className="mt-12"
+        />
+
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link
             href="/produk"
             className="inline-flex items-center rounded-full border border-line px-6 py-3 text-sm font-semibold transition-colors hover:border-accent hover:text-accent-strong"

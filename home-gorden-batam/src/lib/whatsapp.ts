@@ -7,10 +7,6 @@ export function buildWhatsAppLink(message: string): string {
 
 export const generalMessage = `Halo ${siteConfig.name}, saya ingin meminta jadwal survei gratis dan konsultasi pemasangan gorden di Batam.`;
 
-/** Pesan survei untuk halaman area layanan (/area/[slug]) */
-export const areaMessage = (areaName: string) =>
-  `Halo ${siteConfig.name}, saya ingin meminta jadwal survei gratis pemasangan gorden di Kecamatan ${areaName}, Batam.`;
-
 /** Data minimal produk untuk pesan WhatsApp */
 export type ProductInquiry = {
   slug: string;
@@ -41,3 +37,49 @@ export function productMessage(p: ProductInquiry): string {
   ];
   return lines.filter((line): line is string => typeof line === 'string').join('\n');
 }
+
+/** Membersihkan input teks bebas dari karakter kontrol dan membatasi panjang maksimal */
+export function sanitizeText(raw: string, maxLength: number): string {
+  return raw
+    .replace(/[\u0000-\u001F\u007F<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLength);
+}
+
+/** Topik siap pakai untuk WaComposer (pratinjau chat WhatsApp) */
+export type WaTopic = { id: string; label: string; ask: string };
+
+const surveyTopic: WaTopic = {
+  id: 'survei',
+  label: 'Survei gratis',
+  ask: 'Boleh minta jadwal survei dan pengukuran gratis?',
+};
+const priceTopic: WaTopic = {
+  id: 'harga',
+  label: 'Tanya harga',
+  ask: 'Boleh info kisaran harganya?',
+};
+const sampleTopic: WaTopic = {
+  id: 'bahan',
+  label: 'Pilihan bahan & warna',
+  ask: 'Pilihan bahan dan warnanya apa saja?',
+};
+
+export const productTopics: readonly WaTopic[] = [
+  surveyTopic,
+  priceTopic,
+  sampleTopic,
+  { id: 'lama', label: 'Lama pengerjaan', ask: 'Berapa lama pengerjaan sampai terpasang?' },
+];
+
+export const generalTopics: readonly WaTopic[] = [
+  surveyTopic,
+  priceTopic,
+  sampleTopic,
+  {
+    id: 'saran',
+    label: 'Minta saran model',
+    ask: 'Boleh minta saran model yang cocok untuk ruangan saya?',
+  },
+];
