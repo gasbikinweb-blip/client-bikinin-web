@@ -2,7 +2,7 @@
 
 // Portofolio: filter dan kartu; tiap kartu membuka halaman proyek (/proyek/[slug]).
 import Image from 'next/image';
-import Link from 'next/link';
+import Link, { useLinkStatus } from 'next/link';
 import { useEffect, useState } from 'react';
 import { ArrowIcon, ServiceIcon } from './icons';
 import { projects, projectSlugs, statusLabel, workTypeLabel } from '@/data/projects';
@@ -61,6 +61,16 @@ function StatusBadge({ status }: { status: Project['status'] }) {
       )}
       {statusLabel[status]}
     </span>
+  );
+}
+
+/** Panah kartu; berubah jadi lingkaran berputar selama halaman proyek dimuat */
+function CardArrow() {
+  const { pending } = useLinkStatus();
+  return pending ? (
+    <span className="size-5 animate-spin rounded-full border-2 border-current border-t-transparent" />
+  ) : (
+    <ArrowIcon className="size-4 -rotate-45 transition-transform group-hover:rotate-0" />
   );
 }
 
@@ -193,45 +203,46 @@ export function Projects() {
               key={p.slug}
               className="animate-in group relative aspect-[4/5] overflow-hidden rounded-3xl bg-night text-white shadow-sm"
             >
-              <Image
-                src={p.cover.thumb}
-                alt={p.cover.alt}
-                fill
-                sizes="(min-width: 1280px) 300px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="object-cover transition duration-700 group-hover:scale-105"
-              />
-              <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/5" />
+              {/* Seluruh kartu adalah link, termasuk fotonya */}
+              <Link href={`/proyek/${p.slug}`} className="absolute inset-0 block">
+                <Image
+                  src={p.cover.thumb}
+                  alt={p.cover.alt}
+                  fill
+                  sizes="(min-width: 1280px) 300px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition duration-700 group-hover:scale-105"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/5" />
 
-              {/* Ikon jenis pekerjaan + status */}
-              <span className="absolute top-4 left-4 grid size-11 place-items-center rounded-full bg-white/90 text-night shadow">
-                <ServiceIcon name={workIcon[p.workType]} className="size-5" />
-              </span>
-              <span className="absolute top-4 right-4">
-                <StatusBadge status={p.status} />
-              </span>
+                {/* Ikon jenis pekerjaan + status */}
+                <span className="absolute top-4 left-4 grid size-11 place-items-center rounded-full bg-white/90 text-night shadow">
+                  <ServiceIcon name={workIcon[p.workType]} className="size-5" />
+                </span>
+                <span className="absolute top-4 right-4">
+                  <StatusBadge status={p.status} />
+                </span>
 
-              <div className="absolute inset-x-0 bottom-0 p-5">
-                <p className="text-[11px] font-bold tracking-widest text-accent uppercase">
-                  {workTypeLabel[p.workType]} · {p.year}
-                </p>
-                <h3 className="mt-1.5 font-display text-xl leading-tight font-extrabold uppercase [overflow-wrap:anywhere]">
-                  <Link href={`/proyek/${p.slug}`} className="after:absolute after:inset-0">
-                    {p.name}
-                  </Link>
-                </h3>
-                <div className="mt-2 flex items-end justify-between gap-3">
-                  <p className="line-clamp-2 text-sm leading-snug text-white/80">
-                    {p.scope ?? p.location ?? 'Jabodetabek'}
-                    {p.progress && ` · ${p.progress.length} update progress`}
+                <div className="absolute inset-x-0 bottom-0 p-5">
+                  <p className="text-[11px] font-bold tracking-widest text-accent uppercase">
+                    {workTypeLabel[p.workType]} · {p.year}
                   </p>
-                  <span
-                    aria-hidden="true"
-                    className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-night transition group-hover:bg-accent group-hover:text-accent-ink"
-                  >
-                    <ArrowIcon className="size-4 -rotate-45 transition-transform group-hover:rotate-0" />
-                  </span>
+                  <h3 className="mt-1.5 font-display text-xl leading-tight font-extrabold uppercase [overflow-wrap:anywhere]">
+                    {p.name}
+                  </h3>
+                  <div className="mt-2 flex items-end justify-between gap-3">
+                    <p className="line-clamp-2 text-sm leading-snug text-white/80">
+                      {p.scope ?? p.location ?? 'Jabodetabek'}
+                      {p.progress && ` · ${p.progress.length} update progress`}
+                    </p>
+                    <span
+                      aria-hidden="true"
+                      className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-night transition group-hover:bg-accent group-hover:text-accent-ink"
+                    >
+                      <CardArrow />
+                    </span>
+                  </div>
                 </div>
-              </div>
+              </Link>
             </li>
           ))}
         </ul>

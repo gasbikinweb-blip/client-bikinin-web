@@ -73,8 +73,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
+    // data-scroll-behavior: pindah halaman langsung ke atas, tanpa animasi gulir dari posisi lama
     // suppressHydrationWarning: atribut data-theme dipasang theme-init.js sebelum React aktif
-    <html lang="id" className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
+    <html
+      lang="id"
+      data-scroll-behavior="smooth"
+      className={`${heading.variable} ${body.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* Sengaja sinkron agar tema terpasang sebelum halaman digambar; file kecil & lokal */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}

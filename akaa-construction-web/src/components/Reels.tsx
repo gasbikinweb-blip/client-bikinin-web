@@ -3,6 +3,7 @@
 // Klip video pendek dari IG (dengan suara asli). Diputar otomatis tanpa suara hanya saat terlihat;
 // tombol speaker menyalakan suara (satu video bersuara sekaligus).
 // tidak autoplay bila pengguna memilih "kurangi animasi".
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowIcon, InstagramIcon, WhatsAppIcon } from './icons';
 import { reels, type Reel } from '@/data/media';
@@ -150,13 +151,13 @@ function ReelCard({ r, onOpen }: { r: Reel; onOpen: () => void }) {
               <WhatsAppIcon className="size-4" /> Mau seperti ini
             </WaButton>
             {r.project && (
-              <a
+              <Link
                 href={`/proyek/${r.project}`}
                 aria-label={`Lihat detail proyek ${r.place}`}
                 className="grid size-10 shrink-0 place-items-center rounded-full border border-white/40 hover:border-white"
               >
                 <ArrowIcon className="size-4" />
-              </a>
+              </Link>
             )}
           </div>
         </div>

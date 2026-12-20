@@ -3,6 +3,7 @@
 // Karusel kartu proyek (gaya "shop by category"): kartu potret dengan teks di atas foto,
 // geser dengan panah kiri/kanan atau swipe. Klik membuka halaman proyeknya.
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRef } from 'react';
 import { ArrowIcon } from './icons';
 
@@ -48,7 +49,7 @@ export function ProjectCarousel({ items }: { items: CarouselItem[] }) {
       >
         {items.map((p) => (
           <li key={p.slug} className="w-[78%] shrink-0 snap-start sm:w-[45%] lg:w-[calc((100%-60px)/4)]">
-            <a
+            <Link
               href={`/proyek/${p.slug}`}
               className="group relative block aspect-[3/4] overflow-hidden rounded-3xl bg-surface-2"
             >
@@ -71,7 +72,7 @@ export function ProjectCarousel({ items }: { items: CarouselItem[] }) {
                   <ArrowIcon className="size-5 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </span>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
