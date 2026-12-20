@@ -103,3 +103,14 @@ export const consultAsk = (area?: string): WaAsk => {
     topics: area ? [...topics, survei] : [survei, ...topics],
   };
 };
+
+/** Section brosur di halaman Tentang: pilihannya mengikuti tiga brosur yang tampil */
+export const brochureAsk: WaAsk = {
+  title: 'Tanya layanan',
+  intro: 'saya melihat brosur di website.',
+  topics: [
+    { label: 'Konstruksi & interior', text: 'Saya ingin konsultasi jasa konstruksi & interior.' },
+    { label: 'Bata merah jumbo', text: 'Boleh info pemesanan bata merah jumbo?' },
+    { label: 'Bongkaran & puing', text: 'Boleh info jasa bongkaran dan buang puing?' },
+  ],
+};

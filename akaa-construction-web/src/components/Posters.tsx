@@ -3,8 +3,10 @@
 // Brosur resmi dari IG. Klik untuk memperbesar (dialog native), lalu chat WA.
 import Image from 'next/image';
 import { useRef, useState } from 'react';
-import { ArrowIcon, CloseIcon } from './icons';
+import { ArrowIcon, CloseIcon, WhatsAppIcon } from './icons';
+import { WaButton } from './WaDialog';
 import { posters, type Poster } from '@/data/media';
+import { brochureAsk } from '@/lib/whatsapp';
 
 export function Posters() {
   const dlg = useRef<HTMLDialogElement>(null);
@@ -24,38 +26,58 @@ export function Posters() {
 
   return (
     <section id="brosur" className="border-y border-line bg-surface-2/50">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[1fr_2fr]">
-        <div className="reveal">
-          <p className="eyebrow">Brosur</p>
-          <h2 className="mt-4 font-display text-4xl leading-[1.05] font-extrabold uppercase sm:text-5xl">
-            Info layanan terbaru
-          </h2>
-          <p className="mt-4 leading-relaxed text-muted">
-            Brosur resmi AKAA dari Instagram. Ketuk untuk memperbesar, lalu tanyakan detailnya
-            langsung ke admin.
-          </p>
-        </div>
-        <ul data-stagger className="grid grid-cols-3 gap-3 sm:gap-5">
-          {posters.map((p, i) => (
-            <li key={p.src} className={`reveal ${i === 1 ? 'sm:-translate-y-6' : ''}`}>
-              <button
-                type="button"
-                onClick={(e) => show(p, e.currentTarget)}
-                aria-label={`Perbesar brosur: ${p.title}`}
-                className="group relative block aspect-[2/3] w-full overflow-hidden rounded-xl bg-surface shadow-lg ring-accent transition hover:-translate-y-1 hover:ring-2"
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
+        {/* Satu kartu besar: teks di kiri, tiga brosur sejajar di kanan */}
+        <div className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[28px] border border-line bg-surface p-5 shadow-sm sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:gap-10 lg:p-10">
+          <div className="reveal min-w-0">
+            <p className="eyebrow">Brosur</p>
+            <h2 className="mt-4 font-display text-3xl leading-[1.05] font-extrabold uppercase sm:text-4xl xl:text-5xl">
+              Info layanan terbaru
+            </h2>
+            <p className="mt-4 leading-relaxed text-muted">
+              Brosur resmi AKAA. Ketuk untuk memperbesar, lalu tanyakan detailnya langsung ke admin.
+            </p>
+            <WaButton
+              ask={brochureAsk}
+              className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 font-bold text-accent-ink transition hover:brightness-95"
+            >
+              <WhatsAppIcon className="size-5 shrink-0" /> Tanya layanan ini
+            </WaButton>
+          </div>
+          {/* HP: digeser ke samping supaya brosur tetap terbaca; tablet ke atas: tiga kolom */}
+          <ul
+            data-stagger
+            className="-mx-5 flex min-w-0 snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 [scrollbar-width:thin] sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:p-0"
+          >
+            {posters.map((p) => (
+              <li
+                key={p.src}
+                className="reveal w-[68%] max-w-64 shrink-0 snap-start sm:w-auto sm:max-w-none"
               >
-                <Image
-                  src={p.src}
-                  alt={p.alt}
-                  fill
-                  sizes="(min-width: 1024px) 260px, 33vw"
-                  className="object-cover"
-                />
-              </button>
-              <p className="mt-2 text-xs font-semibold sm:text-sm">{p.title}</p>
-            </li>
-          ))}
-        </ul>
+                <button
+                  type="button"
+                  onClick={(e) => show(p, e.currentTarget)}
+                  className="group flex h-full w-full flex-col text-left"
+                >
+                  <span className="relative block aspect-[2/3] w-full overflow-hidden rounded-2xl border border-line bg-surface-2 transition group-hover:border-accent group-hover:shadow-lg">
+                    <Image
+                      src={p.src}
+                      alt={p.alt}
+                      fill
+                      sizes="(min-width: 1280px) 260px, (min-width: 640px) 30vw, 256px"
+                      className="object-contain"
+                    />
+                  </span>
+                  <span className="mt-3 block leading-snug font-bold">{p.title}</span>
+                  <span className="mt-auto flex items-center justify-between gap-2 pt-2 text-sm font-semibold text-accent-text">
+                    Lihat brosur
+                    <ArrowIcon className="size-4 shrink-0 transition group-hover:translate-x-1" />
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <dialog
