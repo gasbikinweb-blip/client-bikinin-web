@@ -24,7 +24,7 @@ renovasi, dan interior di Jabodetabek. Semua konsultasi lewat WhatsApp. Tanpa ba
 - Tombol konsultasi proyek, layanan, video, dan survei membuka pratinjau pesan dulu (`WaButton`/`WaDialog`/`WaComposer`); isi pesannya di `src/lib/whatsapp.ts`.
   Tombol WA melayang, footer, dan baris WhatsApp di Kontak tetap langsung ke WhatsApp.
 - Gambar kartu link 1200x630: `npm run og-images` → `public/og/` (ulangi bila menambah proyek/layanan).
-- Link modal proyek: `/#proyek-[slug]` (bisa dikirim admin ke calon klien lewat tombol "Salin Link").
+- Link proyek: `/proyek/[slug]` (bisa dikirim admin lewat tombol "Salin link"). Link lama `#proyek-[slug]` otomatis diarahkan ke sana.
 
 ## Konfigurasi & keamanan
 

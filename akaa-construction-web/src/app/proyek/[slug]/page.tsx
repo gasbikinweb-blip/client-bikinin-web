@@ -1,14 +1,16 @@
 // Halaman detail proyek (/proyek/[slug]): satu halaman per proyek agar foto & cerita proyek terindeks Google.
-// Popup di /proyek tetap ada; halaman ini versi lengkap yang bisa dibagikan dan dicari.
+// Semua kartu proyek di situs mengarah ke sini; pratinjau pesan WhatsApp ada di dalam halaman (#tanya-proyek).
 // Hero: ProjectShowcase (klik foto di strip → jadi latar besar).
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import { CheckIcon } from '@/components/icons';
 import { JsonLd } from '@/components/JsonLd';
 import { CtaBand } from '@/components/PageParts';
 import { ProjectShowcase } from '@/components/ProjectShowcase';
 import { Breadcrumbs, ProjectGrid, SectionTitle } from '@/components/SeoParts';
 import { projects, statusLabel, workTypeLabel } from '@/data/projects';
+import { WaComposer } from '@/components/WaComposer';
 import { breadcrumbList, pageMetadata } from '@/lib/seo';
 import { projectAsk } from '@/lib/whatsapp';
 
@@ -75,7 +77,6 @@ export default async function ProjectPage({ params }: Props) {
         title={p.name}
         text={p.scope}
         images={gallery}
-        ask={projectAsk(p)}
       />
 
       {/* Info proyek: strip horizontal */}
@@ -88,6 +89,37 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           ))}
         </dl>
+      </section>
+
+      {/* Tanya proyek: pratinjau pesan WhatsApp langsung di halaman */}
+      <section
+        id="tanya-proyek"
+        aria-labelledby="judul-tanya"
+        className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:py-20"
+      >
+        <div className="reveal lg:sticky lg:top-28">
+          <p className="eyebrow">Konsultasi</p>
+          <h2
+            id="judul-tanya"
+            className="mt-4 font-display text-3xl leading-[1.05] font-extrabold uppercase sm:text-5xl"
+          >
+            Tertarik dengan proyek ini?
+          </h2>
+          <p className="mt-4 max-w-md leading-relaxed text-muted">
+            Pilih yang ingin ditanyakan. Pesan dan foto proyeknya sudah kami siapkan, Anda tinggal
+            kirim lewat WhatsApp.
+          </p>
+          <ul className="mt-6 space-y-3 font-semibold">
+            {['Free konsultasi', 'Free survei lokasi', 'RAB transparan'].map((t) => (
+              <li key={t} className="flex items-center gap-3">
+                <CheckIcon className="size-5 shrink-0 text-accent-text" /> {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="min-w-0 rounded-[28px] border border-line bg-surface p-4 sm:p-7">
+          <WaComposer ask={projectAsk(p)} />
+        </div>
       </section>
 
       {p.progress && p.progress.length > 0 && (

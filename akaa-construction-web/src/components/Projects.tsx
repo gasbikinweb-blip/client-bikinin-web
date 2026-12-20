@@ -1,14 +1,12 @@
 'use client';
 
-// Portofolio: filter, kartu, dan modal detail proyek (deep link /#proyek-[slug]).
+// Portofolio: filter dan kartu; tiap kartu membuka halaman proyek (/proyek/[slug]).
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowIcon, CloseIcon, ServiceIcon } from './icons';
-import { WaComposer } from './WaComposer';
+import { useEffect, useState } from 'react';
+import { ArrowIcon, ServiceIcon } from './icons';
 import { projects, projectSlugs, statusLabel, workTypeLabel } from '@/data/projects';
-import type { Project, ProjectImage, WorkType } from '@/data/types';
-import { projectAsk } from '@/lib/whatsapp';
+import type { Project, WorkType } from '@/data/types';
 
 const PREFIX = '#proyek-';
 
@@ -26,20 +24,6 @@ const types = (Object.keys(workTypeLabel) as WorkType[]).filter((t) =>
 const years = [...new Set(projects.map((p) => p.year))].sort((a, b) => a - b);
 const countByYear = (y: number) => projects.filter((p) => p.year === y).length;
 const firstYear = years[0];
-const longDate = (iso: string) =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString('id-ID', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
-
-function slugFromHash() {
-  const h = window.location.hash;
-  if (!h.startsWith(PREFIX)) return null;
-  const slug = h.slice(PREFIX.length);
-  return projectSlugs.has(slug) ? slug : null; // whitelist
-}
-
 function Chip({
   on,
   onClick,
@@ -58,7 +42,7 @@ function Chip({
       aria-pressed={on}
       onClick={onClick}
       disabled={disabled && !on}
-      className="min-h-11 rounded-md border border-line px-4 text-sm font-semibold hover:border-foreground disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-line aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+      className="min-h-11 rounded-full border border-line px-5 whitespace-nowrap transition text-sm font-semibold hover:border-foreground disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-line aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
     >
       {children}
     </button>
@@ -68,7 +52,7 @@ function Chip({
 function StatusBadge({ status }: { status: Project['status'] }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs font-bold ${
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
         status === 'berjalan' ? 'bg-accent text-accent-ink' : 'bg-night/80 text-white'
       }`}
     >
@@ -84,32 +68,17 @@ export function Projects() {
   const [type, setType] = useState<WorkType | 'semua'>('semua');
   const [status, setStatus] = useState<Project['status'] | 'semua'>('semua');
   const [year, setYear] = useState<number | 'semua'>('semua');
-  const [openSlug, setOpenSlug] = useState<string | null>(null);
-  const trigger = useRef<HTMLElement | null>(null);
 
-  // Buka modal dari URL (langsung atau tombol Back/Forward)
+  // Link lama /proyek#proyek-[slug] yang sudah dibagikan admin diarahkan ke halaman proyeknya
   useEffect(() => {
-    const sync = () => setOpenSlug(slugFromHash());
-    sync();
-    window.addEventListener('popstate', sync);
-    window.addEventListener('hashchange', sync);
-    return () => {
-      window.removeEventListener('popstate', sync);
-      window.removeEventListener('hashchange', sync);
+    const go = () => {
+      const { hash } = window.location;
+      const slug = hash.startsWith(PREFIX) ? hash.slice(PREFIX.length) : '';
+      if (projectSlugs.has(slug)) window.location.replace(`/proyek/${slug}`);
     };
-  }, []);
-
-  const open = (slug: string, el: HTMLElement) => {
-    trigger.current = el;
-    history.pushState(null, '', `${PREFIX}${slug}`);
-    setOpenSlug(slug);
-  };
-
-  const close = useCallback(() => {
-    if (slugFromHash()) history.back();
-    else setOpenSlug(null);
-    setOpenSlug(null);
-    trigger.current?.focus();
+    go();
+    window.addEventListener('hashchange', go);
+    return () => window.removeEventListener('hashchange', go);
   }, []);
 
   type F = {
@@ -133,7 +102,6 @@ export function Projects() {
     setStatus('semua');
     setYear('semua');
   };
-  const project = projects.find((p) => p.slug === openSlug) ?? null;
 
   return (
     <section id="proyek" className="border-y border-line bg-surface-2/50">
@@ -179,7 +147,7 @@ export function Projects() {
                   onClick={() => setYear(year === y ? 'semua' : y)}
                 >
                   {y}{' '}
-                  <span className="ml-1 rounded bg-current/10 px-1.5 text-xs">
+                  <span className="ml-1 rounded-full bg-current/10 px-1.5 text-xs">
                     {countByYear(y)}
                   </span>
                   <span className="sr-only"> proyek</span>
@@ -247,13 +215,9 @@ export function Projects() {
                   {workTypeLabel[p.workType]} · {p.year}
                 </p>
                 <h3 className="mt-1.5 font-display text-xl leading-tight font-extrabold uppercase [overflow-wrap:anywhere]">
-                  <button
-                    type="button"
-                    onClick={(e) => open(p.slug, e.currentTarget)}
-                    className="text-left after:absolute after:inset-0"
-                  >
+                  <Link href={`/proyek/${p.slug}`} className="after:absolute after:inset-0">
                     {p.name}
-                  </button>
+                  </Link>
                 </h3>
                 <div className="mt-2 flex items-end justify-between gap-3">
                   <p className="line-clamp-2 text-sm leading-snug text-white/80">
@@ -280,258 +244,6 @@ export function Projects() {
           </p>
         )}
       </div>
-      <ProjectModal project={project} onClose={close} />
     </section>
-  );
-}
-
-function ProjectModal({ project, onClose }: { project: Project | null; onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const isOpen = project !== null;
-
-  useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (isOpen && !d.open) d.showModal();
-    if (!isOpen && d.open) d.close();
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isOpen]);
-
-  return (
-    <dialog
-      ref={ref}
-      aria-modal="true"
-      aria-labelledby="judul-proyek"
-      onCancel={(e) => {
-        e.preventDefault();
-        onClose();
-      }}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="project-modal"
-    >
-      {project && <Detail key={project.slug} project={project} onClose={onClose} />}
-    </dialog>
-  );
-}
-
-function Detail({ project: p, onClose }: { project: Project; onClose: () => void }) {
-  const [i, setI] = useState(0);
-  const touch = useRef<number | null>(null);
-  const n = p.images.length;
-  const go = (step: number) => setI((v) => (v + step + n) % n);
-  const showImage = (img: ProjectImage) => {
-    const idx = p.images.findIndex((x) => x.src === img.src);
-    if (idx >= 0) setI(idx);
-    document.getElementById('galeri-proyek')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const img = p.images[i]!;
-  return (
-    <div
-      className="max-h-[inherit] overflow-y-auto"
-      onKeyDown={(e) => {
-        if (n < 2) return;
-        if (e.key === 'ArrowRight') go(1);
-        if (e.key === 'ArrowLeft') go(-1);
-      }}
-    >
-      <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-surface px-4 py-3 sm:px-6">
-        <p className="text-xs font-bold tracking-widest text-accent-text uppercase">
-          {workTypeLabel[p.workType]} · {p.year}
-        </p>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Tutup detail proyek"
-          className="grid size-11 place-items-center rounded-md border border-line hover:border-foreground"
-        >
-          <CloseIcon className="size-5" />
-        </button>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-        {/* Galeri: kartu foto penuh + overlay judul, kontrol bulat & bar progres */}
-        <div id="galeri-proyek" className="min-w-0 bg-surface-2/60 p-3 sm:p-5">
-          <div
-            className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-night shadow-xl sm:aspect-[4/3.4]"
-            onTouchStart={(e) => (touch.current = e.touches[0]?.clientX ?? null)}
-            onTouchEnd={(e) => {
-              const start = touch.current;
-              const end = e.changedTouches[0]?.clientX;
-              if (start !== null && end !== undefined && Math.abs(end - start) > 40)
-                go(end < start ? 1 : -1);
-              touch.current = null;
-            }}
-          >
-            <Image
-              key={img.src}
-              src={img.src}
-              alt={img.alt}
-              fill
-              sizes="(min-width: 1024px) 640px, 100vw"
-              className="animate-in object-cover"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent"
-            />
-            {img.kind === 'render' && (
-              <span className="absolute top-4 left-4 rounded bg-white px-2 py-1 text-xs font-bold text-night">
-                Render Desain
-              </span>
-            )}
-            {n > 1 && (
-              <span className="absolute top-4 right-4 rounded-md bg-night/80 px-2.5 py-1 font-mono text-xs font-bold tracking-widest text-white">
-                {String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
-              </span>
-            )}
-            <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
-              <p className="text-xs font-bold tracking-[0.2em] text-accent uppercase">
-                {workTypeLabel[p.workType]} · {p.year}
-              </p>
-              <p className="mt-2 font-display text-2xl leading-tight font-black uppercase sm:text-3xl">
-                {p.name}
-              </p>
-              <p className="mt-1 line-clamp-2 text-sm text-white/75">{img.alt}</p>
-              {n > 1 && (
-                <div className="mt-4 flex items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => go(-1)}
-                    aria-label="Foto sebelumnya"
-                    className="grid size-11 shrink-0 place-items-center rounded-full border border-white/40 hover:border-white hover:bg-white/10"
-                  >
-                    <ArrowIcon dir="left" className="size-5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => go(1)}
-                    aria-label="Foto berikutnya"
-                    className="grid size-11 shrink-0 place-items-center rounded-full border border-white/40 hover:border-white hover:bg-white/10"
-                  >
-                    <ArrowIcon className="size-5" />
-                  </button>
-                  <div className="ml-2 flex flex-1 gap-1.5" aria-hidden="true">
-                    {p.images.map((x, idx) => (
-                      <span
-                        key={x.src}
-                        className={`h-1 flex-1 rounded-full transition-colors ${idx === i ? 'bg-accent' : 'bg-white/25'}`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-          {n > 1 && (
-            <>
-              <p className="mt-5 text-xs font-bold tracking-[0.2em] text-muted uppercase">
-                Pilih foto
-              </p>
-              <ul className="mt-3 flex gap-3 overflow-x-auto px-1 pt-1 pb-2">
-                {p.images.map((x, idx) => (
-                  <li key={x.src} className="shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => setI(idx)}
-                      aria-label={`Lihat foto ${idx + 1}`}
-                      aria-current={idx === i}
-                      className="relative block h-24 w-20 overflow-hidden rounded-xl opacity-60 ring-2 ring-transparent transition hover:opacity-100 aria-[current=true]:opacity-100 aria-[current=true]:ring-accent sm:h-28 sm:w-24"
-                    >
-                      <Image src={x.thumb} alt="" fill sizes="96px" className="object-cover" />
-                      {idx === i && (
-                        <span className="absolute top-1.5 left-1.5 rounded bg-accent px-1.5 py-0.5 text-[10px] font-bold text-accent-ink uppercase">
-                          Dipilih
-                        </span>
-                      )}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-        </div>
-
-        {/* Info */}
-        <div className="p-5 sm:p-8">
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusBadge status={p.status} />
-          </div>
-          <h2
-            id="judul-proyek"
-            className="mt-3 font-display text-3xl leading-tight font-black uppercase"
-          >
-            {p.name}
-          </h2>
-          <dl className="mt-4 grid grid-cols-2 gap-4 text-sm">
-            <div>
-              <dt className="text-muted">Lokasi</dt>
-              <dd className="font-semibold">{p.location ?? 'Jabodetabek'}</dd>
-            </div>
-            <div>
-              <dt className="text-muted">Jenis pekerjaan</dt>
-              <dd className="font-semibold">{workTypeLabel[p.workType]}</dd>
-            </div>
-          </dl>
-          {p.scope && <p className="mt-4 leading-relaxed text-muted">{p.scope}</p>}
-
-          <section
-            aria-label="Tanya proyek ini lewat WhatsApp"
-            className="mt-6 border-t border-line pt-6"
-          >
-            <WaComposer ask={projectAsk(p)} />
-          </section>
-          <Link
-            href={`/proyek/${p.slug}`}
-            className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:text-accent-text"
-          >
-            Buka halaman proyek <ArrowIcon className="size-4" />
-          </Link>
-
-          {p.progress && p.progress.length > 0 && (
-            <section aria-labelledby="judul-progress" className="mt-8">
-              <h3 id="judul-progress" className="font-display text-xl font-extrabold uppercase">
-                Timeline progress
-              </h3>
-              <ol className="mt-4 border-l-2 border-line">
-                {p.progress.map((u, idx) => (
-                  <li key={`${u.date}-${idx}`} className="relative pb-5 pl-5 last:pb-0">
-                    <span className="absolute top-1.5 -left-[7px] size-3 rounded-full border-2 border-surface bg-accent" />
-                    <p className="text-xs font-bold text-muted">{longDate(u.date)}</p>
-                    <p className="font-semibold">{u.stage}</p>
-                    {u.note && <p className="text-sm text-muted">{u.note}</p>}
-                    {u.images && (
-                      <ul className="mt-2 flex gap-2">
-                        {u.images.map((x) => (
-                          <li key={x.src}>
-                            <button
-                              type="button"
-                              onClick={() => showImage(x)}
-                              aria-label={`Perbesar foto: ${x.alt}`}
-                              className="relative block size-16 overflow-hidden rounded"
-                            >
-                              <Image
-                                src={x.thumb}
-                                alt=""
-                                fill
-                                sizes="64px"
-                                className="object-cover"
-                              />
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
-        </div>
-      </div>
-    </div>
   );
 }

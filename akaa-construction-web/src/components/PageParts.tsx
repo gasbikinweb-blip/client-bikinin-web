@@ -53,7 +53,7 @@ export function PageHeader({
   );
 }
 
-/** 3 proyek unggulan di beranda; klik membuka modal di halaman Proyek */
+/** 3 proyek unggulan di beranda; klik membuka halaman proyeknya */
 export function FeaturedProjects() {
   const list = projects
     .filter((p) => p.featured)

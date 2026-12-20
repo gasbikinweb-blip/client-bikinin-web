@@ -158,35 +158,6 @@ body {
   animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
 }
 
-/* Modal proyek: penuh layar di HP, kartu di layar lebar */
-dialog.project-modal {
-  width: 100%;
-  max-width: 100%;
-  height: 100dvh;
-  max-height: 100dvh;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  overflow: hidden; /* yang bergulir isinya, supaya scrollbar tidak dobel */
-  background: var(--surface);
-  color: var(--foreground);
-}
-dialog.project-modal[open] {
-  animation: sheet-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-dialog.project-modal::backdrop {
-  background: rgb(10 10 12 / 0.7);
-}
-@media (min-width: 768px) {
-  dialog.project-modal {
-    margin: auto;
-    width: min(72rem, calc(100% - 3rem));
-    height: auto;
-    max-height: 90dvh;
-    border-radius: 0.5rem;
-  }
-}
-
 /* Pop-up pratinjau WhatsApp: lembar bawah di HP, kartu di tengah pada layar lebar */
 dialog.wa-dialog {
   width: 100%;

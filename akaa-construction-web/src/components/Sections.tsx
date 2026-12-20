@@ -83,7 +83,7 @@ export function Hero() {
 
       {/* Kartu proyek mengambang */}
       <a
-        href={`/proyek#proyek-${sn.slug}`}
+        href={`/proyek/${sn.slug}`}
         className="animate-in absolute right-4 bottom-6 flex w-[min(20rem,calc(100%-2rem))] items-center gap-3 rounded-2xl border border-white/15 bg-night/70 p-3 backdrop-blur-md transition hover:border-accent sm:right-8 sm:bottom-10"
         style={{ '--delay': '520ms' } as React.CSSProperties}
       >

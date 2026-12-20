@@ -9,7 +9,7 @@ export type Reel = {
   date: string;
   /** Rasio asli klip: portrait 9:16 atau landscape 4:3 */
   orientation: 'portrait' | 'landscape';
-  /** Slug proyek terkait (modal /#proyek-[slug]) */
+  /** Slug proyek terkait (halaman /proyek/[slug]) */
   project?: string;
 };
 

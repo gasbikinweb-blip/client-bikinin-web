@@ -1,7 +1,7 @@
 'use client';
 
 // Pratinjau pesan WhatsApp: pilih topik, isi catatan opsional, lihat persis pesan (beserta kartu link) yang akan dikirim.
-// Dipakai di modal proyek dan di pop-up global (WaDialog). Tidak ada data yang disimpan/dikirim ke server.
+// Dipakai di halaman proyek dan di pop-up global (WaDialog). Tidak ada data yang disimpan/dikirim ke server.
 import { useState } from 'react';
 import Image from 'next/image';
 import { LinkIcon, WhatsAppIcon } from './icons';
@@ -32,8 +32,7 @@ export function WaComposer({ ask }: { ask: WaAsk }) {
   };
 
   return (
-    // Panah keyboard saat mengetik tidak boleh ikut menggeser foto di modal proyek
-    <div onKeyDown={(e) => e.key.startsWith('Arrow') && e.stopPropagation()}>
+    <div>
       <fieldset>
         <legend className="text-sm font-bold">Mau tanya apa?</legend>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -133,8 +132,8 @@ export function WaComposer({ ask }: { ask: WaAsk }) {
       <p className="mt-3 text-xs text-muted">
         Pesan masih bisa diubah di WhatsApp. Data tidak disimpan di website.
       </p>
-      {/* Menempel di bawah supaya tombol kirim selalu terlihat tanpa menggulir */}
-      <div className="sticky bottom-0 mt-1 flex flex-wrap gap-2 bg-surface py-3">
+      {/* Di pop-up menempel di bawah supaya tombol kirim selalu terlihat tanpa menggulir */}
+      <div className="mt-1 flex flex-wrap gap-2 bg-surface py-3 in-[dialog]:sticky in-[dialog]:bottom-0">
         <a
           href={buildWhatsAppLink(card ? `${body}\n\n${card.url}` : body)}
           target="_blank"
@@ -148,7 +147,7 @@ export function WaComposer({ ask }: { ask: WaAsk }) {
           <button
             type="button"
             onClick={copy}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-line px-3 font-semibold whitespace-nowrap hover:border-foreground max-[359px]:flex-1"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-line px-3 font-semibold whitespace-nowrap hover:border-foreground max-[419px]:flex-1"
           >
             <LinkIcon className="size-5 shrink-0" /> {copied ? 'Link disalin' : 'Salin link'}
           </button>
