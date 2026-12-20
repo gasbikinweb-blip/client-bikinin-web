@@ -4,6 +4,7 @@ import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { RevealObserver } from '@/components/RevealObserver';
+import { WaDialog } from '@/components/WaDialog';
 import { siteConfig } from '@/lib/config';
 import './globals.css';
 
@@ -92,6 +93,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </main>
         <Footer />
         <FloatingWhatsApp />
+        <WaDialog />
         <RevealObserver />
       </body>
     </html>

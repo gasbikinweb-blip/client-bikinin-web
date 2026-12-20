@@ -10,7 +10,7 @@ import { ProjectShowcase } from '@/components/ProjectShowcase';
 import { Breadcrumbs, ProjectGrid, SectionTitle } from '@/components/SeoParts';
 import { projects, statusLabel, workTypeLabel } from '@/data/projects';
 import { breadcrumbList, pageMetadata } from '@/lib/seo';
-import { buildWhatsAppLink, projectMessage } from '@/lib/whatsapp';
+import { projectAsk } from '@/lib/whatsapp';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${p.name}${where} | AKAA Construction`,
     description: `${workTypeLabel[p.workType]} ${p.year}${where}: ${p.scope ?? p.name}. Lihat foto${p.progress?.length ? ' dan progress' : ''} proyek AKAA Construction.`,
     path: `/proyek/${p.slug}`,
-    image: p.cover,
+    image: { src: `/og/proyek/${p.slug}.jpg`, alt: p.cover.alt, width: 1200, height: 630 },
   });
 }
 
@@ -75,7 +75,7 @@ export default async function ProjectPage({ params }: Props) {
         title={p.name}
         text={p.scope}
         images={gallery}
-        waHref={buildWhatsAppLink(projectMessage(p.name, p.slug))}
+        ask={projectAsk(p)}
       />
 
       {/* Info proyek: strip horizontal */}

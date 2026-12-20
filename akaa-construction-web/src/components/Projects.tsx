@@ -4,10 +4,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowIcon, CloseIcon, LinkIcon, ServiceIcon, WhatsAppIcon } from './icons';
+import { ArrowIcon, CloseIcon, ServiceIcon } from './icons';
+import { WaComposer } from './WaComposer';
 import { projects, projectSlugs, statusLabel, workTypeLabel } from '@/data/projects';
 import type { Project, ProjectImage, WorkType } from '@/data/types';
-import { buildWhatsAppLink, projectMessage, projectUrl } from '@/lib/whatsapp';
+import { projectAsk } from '@/lib/whatsapp';
 
 const PREFIX = '#proyek-';
 
@@ -318,7 +319,6 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
 
 function Detail({ project: p, onClose }: { project: Project; onClose: () => void }) {
   const [i, setI] = useState(0);
-  const [copied, setCopied] = useState(false);
   const touch = useRef<number | null>(null);
   const n = p.images.length;
   const go = (step: number) => setI((v) => (v + step + n) % n);
@@ -326,23 +326,6 @@ function Detail({ project: p, onClose }: { project: Project; onClose: () => void
     const idx = p.images.findIndex((x) => x.src === img.src);
     if (idx >= 0) setI(idx);
     document.getElementById('galeri-proyek')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const copy = async () => {
-    const url = projectUrl(p.slug);
-    try {
-      await navigator.clipboard.writeText(url);
-    } catch {
-      // Cadangan untuk browser tanpa Clipboard API
-      const ta = document.createElement('textarea');
-      ta.value = url;
-      document.body.append(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-    }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
   };
 
   const img = p.images[i]!;
@@ -495,33 +478,18 @@ function Detail({ project: p, onClose }: { project: Project; onClose: () => void
           </dl>
           {p.scope && <p className="mt-4 leading-relaxed text-muted">{p.scope}</p>}
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            <a
-              href={buildWhatsAppLink(projectMessage(p.name, p.slug))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center gap-2 rounded-md bg-wa px-5 font-bold text-white hover:brightness-110"
-            >
-              <WhatsAppIcon className="size-5" /> Konsultasikan Proyek Serupa
-              <span className="sr-only"> (tab baru)</span>
-            </a>
-            <Link
-              href={`/proyek/${p.slug}`}
-              className="inline-flex min-h-12 items-center gap-2 rounded-md border border-line px-4 font-semibold hover:border-foreground"
-            >
-              Halaman proyek <ArrowIcon className="size-4" />
-            </Link>
-            <button
-              type="button"
-              onClick={copy}
-              className="inline-flex min-h-12 items-center gap-2 rounded-md border border-line px-4 font-semibold hover:border-foreground"
-            >
-              <LinkIcon className="size-5" /> {copied ? 'Link disalin' : 'Salin Link'}
-            </button>
-          </div>
-          <p className="sr-only" aria-live="polite">
-            {copied ? 'Link proyek disalin' : ''}
-          </p>
+          <section
+            aria-label="Tanya proyek ini lewat WhatsApp"
+            className="mt-6 border-t border-line pt-6"
+          >
+            <WaComposer ask={projectAsk(p)} />
+          </section>
+          <Link
+            href={`/proyek/${p.slug}`}
+            className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:text-accent-text"
+          >
+            Buka halaman proyek <ArrowIcon className="size-4" />
+          </Link>
 
           {p.progress && p.progress.length > 0 && (
             <section aria-labelledby="judul-progress" className="mt-8">

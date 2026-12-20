@@ -21,6 +21,9 @@ renovasi, dan interior di Jabodetabek. Semua konsultasi lewat WhatsApp. Tanpa ba
 - **Tambah update progress:** tambah item `{ date, stage, note?, images? }` di `progress` proyek tersebut.
 - **Promo:** `src/data/promos.ts`. Promo yang lewat `endDate` otomatis tidak tampil saat build berikutnya.
 - **Nomor WA:** `NEXT_PUBLIC_WA_NUMBER` (lihat `.env.example`), default 6285882971295.
+- Tombol konsultasi proyek, layanan, video, dan survei membuka pratinjau pesan dulu (`WaButton`/`WaDialog`/`WaComposer`); isi pesannya di `src/lib/whatsapp.ts`.
+  Tombol WA melayang, footer, dan baris WhatsApp di Kontak tetap langsung ke WhatsApp.
+- Gambar kartu link 1200x630: `npm run og-images` → `public/og/` (ulangi bila menambah proyek/layanan).
 - Link modal proyek: `/#proyek-[slug]` (bisa dikirim admin ke calon klien lewat tombol "Salin Link").
 
 ## Konfigurasi & keamanan

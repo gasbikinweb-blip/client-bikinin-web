@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowIcon, CheckIcon, InstagramIcon, PinIcon, WhatsAppIcon } from './icons';
 import { HeroSlides } from './HeroSlides';
+import { WaButton } from './WaDialog';
 import { Socials } from './Socials';
 import { advantages } from '@/data/advantages';
 import { faqs } from '@/data/faq';
@@ -12,7 +13,7 @@ import { activePromos } from '@/data/promos';
 import { services } from '@/data/services';
 import { site } from '@/data/site';
 import { siteConfig } from '@/lib/config';
-import { buildWhatsAppLink, generalMessage, serviceMessage } from '@/lib/whatsapp';
+import { buildWhatsAppLink, consultAsk, generalMessage, serviceAsk } from '@/lib/whatsapp';
 
 const btnPrimary =
   'inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent px-6 font-bold text-accent-ink transition hover:brightness-95';
@@ -218,15 +219,13 @@ export function Services() {
                 >
                   {s.description}
                 </p>
-                <a
-                  href={buildWhatsAppLink(serviceMessage(s.name))}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <WaButton
+                  ask={serviceAsk(s)}
                   className="mt-5 inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4 after:absolute after:inset-0"
                 >
                   Konsultasikan
-                  <span className="sr-only"> layanan {s.name} via WhatsApp (tab baru)</span>
-                </a>
+                  <span className="sr-only"> layanan {s.name} via WhatsApp</span>
+                </WaButton>
               </div>
               {/* Takik sudut kanan bawah dengan tombol panah */}
               <span
@@ -535,14 +534,12 @@ export function Contact() {
             className="block h-64 w-full flex-1 border-0 sm:h-72"
           />
           <div className="flex flex-wrap gap-3 p-6 sm:p-8">
-            <a
-              href={buildWhatsAppLink(generalMessage)}
-              {...ext}
+            <WaButton
+              ask={consultAsk()}
               className="inline-flex min-h-12 items-center gap-2 rounded-full bg-night px-6 font-bold text-white hover:brightness-125"
             >
               <WhatsAppIcon className="size-5" /> Jadwalkan Survei
-              <span className="sr-only"> (tab baru)</span>
-            </a>
+            </WaButton>
             <a
               href={site.mapsUrl}
               {...ext}

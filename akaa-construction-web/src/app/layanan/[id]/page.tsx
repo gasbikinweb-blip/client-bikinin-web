@@ -6,6 +6,7 @@ import { CheckIcon, WhatsAppIcon } from '@/components/icons';
 import { JsonLd } from '@/components/JsonLd';
 import { CtaBand, PageHeader } from '@/components/PageParts';
 import { Process } from '@/components/Sections';
+import { WaButton } from '@/components/WaDialog';
 import { Breadcrumbs, ProjectGrid, SectionTitle } from '@/components/SeoParts';
 import { faqs } from '@/data/faq';
 import { projects } from '@/data/projects';
@@ -13,7 +14,7 @@ import { services } from '@/data/services';
 import { site } from '@/data/site';
 import { servicePages as pages } from '@/data/servicePages';
 import { breadcrumbList, pageMetadata } from '@/lib/seo';
-import { buildWhatsAppLink, serviceMessage } from '@/lib/whatsapp';
+import { serviceAsk } from '@/lib/whatsapp';
 
 // FAQ umum yang relevan untuk semua layanan (survei, RAB, progress, durasi)
 const pageFaqs = [faqs[0], faqs[2], faqs[4], faqs[5]];
@@ -41,7 +42,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? `${d.local.title} dari kantor di Kota Wisata. Tambah lantai, dapur, atap bocor, fasad. Free konsultasi & survei, RAB transparan.`
       : `${d.service.description} Free konsultasi & survei lokasi, RAB transparan.`,
     path: `/layanan/${d.page.slug}`,
-    image: d.list[0]?.cover,
+    image: {
+      src: `/og/layanan/${d.page.slug}.jpg`,
+      alt: d.service.name,
+      width: 1200,
+      height: 630,
+    },
   });
 }
 
@@ -81,15 +87,12 @@ export default async function ServicePage({ params }: Props) {
               </li>
             ))}
           </ul>
-          <a
-            href={buildWhatsAppLink(serviceMessage(service.name))}
-            target="_blank"
-            rel="noopener noreferrer"
+          <WaButton
+            ask={serviceAsk(service)}
             className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-wa px-5 font-bold text-white hover:brightness-110"
           >
             <WhatsAppIcon className="size-5" /> Konsultasi {service.name}
-            <span className="sr-only"> (tab baru)</span>
-          </a>
+          </WaButton>
         </div>
       </section>
 

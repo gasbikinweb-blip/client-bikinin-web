@@ -7,8 +7,10 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowIcon, InstagramIcon, WhatsAppIcon } from './icons';
 import { reels, type Reel } from '@/data/media';
 import { VideoLightbox } from './VideoLightbox';
+import { WaButton } from './WaDialog';
+import { projects } from '@/data/projects';
 import { site } from '@/data/site';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { reelAsk } from '@/lib/whatsapp';
 
 const shortDate = (iso: string) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
@@ -65,7 +67,7 @@ function ReelCard({ r, onOpen }: { r: Reel; onOpen: () => void }) {
     else v.pause();
   };
 
-  const msg = `Halo AKAA Construction, saya lihat video "${r.title}" (${r.place}) di website. Saya mau konsultasi untuk pekerjaan serupa.`;
+  const project = projects.find((p) => p.slug === r.project);
 
   return (
     <li className="reveal w-[72vw] max-w-[260px] shrink-0 snap-start sm:w-[240px]">
@@ -141,15 +143,12 @@ function ReelCard({ r, onOpen }: { r: Reel; onOpen: () => void }) {
           <p className="font-display text-lg leading-tight font-extrabold uppercase">{r.title}</p>
           <p className="mt-0.5 text-xs text-white/75">{r.place}</p>
           <div className="mt-3 flex gap-2">
-            <a
-              href={buildWhatsAppLink(msg)}
-              target="_blank"
-              rel="noopener noreferrer"
+            <WaButton
+              ask={reelAsk(r.title, r.place, project)}
               className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-wa px-3 text-xs font-bold text-white hover:brightness-110"
             >
               <WhatsAppIcon className="size-4" /> Mau seperti ini
-              <span className="sr-only"> (WhatsApp, tab baru)</span>
-            </a>
+            </WaButton>
             {r.project && (
               <a
                 href={`/proyek#proyek-${r.project}`}

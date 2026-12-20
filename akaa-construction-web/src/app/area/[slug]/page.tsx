@@ -6,13 +6,13 @@ import { PinIcon, WhatsAppIcon } from '@/components/icons';
 import { JsonLd } from '@/components/JsonLd';
 import { CtaBand, PageHeader } from '@/components/PageParts';
 import { Breadcrumbs, ProjectGrid, SectionTitle } from '@/components/SeoParts';
+import { WaButton } from '@/components/WaDialog';
 import { areas, getArea, projectsInArea } from '@/data/areas';
 import { servicePages } from '@/data/servicePages';
 import { services } from '@/data/services';
 import { site } from '@/data/site';
 import { breadcrumbList, pageMetadata } from '@/lib/seo';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
-import { siteConfig } from '@/lib/config';
+import { consultAsk } from '@/lib/whatsapp';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -36,7 +36,6 @@ export default async function AreaPage({ params }: Props) {
   if (!a) notFound();
   const list = projectsInArea(a);
   const crumbs = [{ name: `Area ${a.name}`, path: `/area/${a.slug}` }];
-  const message = `Halo ${siteConfig.name}, saya di ${a.name} dan ingin konsultasi bangun rumah / renovasi.`;
 
   return (
     <>
@@ -101,15 +100,12 @@ export default async function AreaPage({ params }: Props) {
             </p>
             {site.hours && <p className="mt-3 text-muted">{site.hours}</p>}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={buildWhatsAppLink(message)}
-                target="_blank"
-                rel="noopener noreferrer"
+              <WaButton
+                ask={consultAsk(a.name)}
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-wa px-5 font-bold text-white hover:brightness-110"
               >
                 <WhatsAppIcon className="size-5" /> Konsultasi Gratis
-                <span className="sr-only"> (tab baru)</span>
-              </a>
+              </WaButton>
               <a
                 href={site.mapsUrl}
                 target="_blank"

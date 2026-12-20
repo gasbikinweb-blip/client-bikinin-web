@@ -6,6 +6,8 @@
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { ArrowIcon, WhatsAppIcon } from './icons';
+import { WaButton } from './WaDialog';
+import type { WaAsk } from '@/lib/whatsapp';
 
 type ShowcaseImage = {
   src: string;
@@ -19,12 +21,12 @@ type Props = {
   title: string;
   text?: string;
   images: readonly ShowcaseImage[];
-  waHref: string;
+  ask: WaAsk;
 };
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-export function ProjectShowcase({ eyebrow, title, text, images, waHref }: Props) {
+export function ProjectShowcase({ eyebrow, title, text, images, ask }: Props) {
   const [index, setIndex] = useState(0);
   const strip = useRef<HTMLUListElement>(null);
   const total = images.length;
@@ -62,18 +64,15 @@ export function ProjectShowcase({ eyebrow, title, text, images, waHref }: Props)
             {title}
           </h1>
           {text && <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">{text}</p>}
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
+          <WaButton
+            ask={ask}
             className="mt-8 inline-flex min-h-12 w-fit items-center gap-3 rounded-full bg-night py-2 pr-6 pl-2 font-bold text-white transition hover:bg-night-2 dark:bg-surface-2 dark:hover:bg-surface"
           >
             <span className="grid size-9 place-items-center rounded-full bg-accent text-accent-ink">
               <WhatsAppIcon className="size-5" />
             </span>
             Konsultasikan Proyek Serupa
-            <span className="sr-only"> (tab baru)</span>
-          </a>
+          </WaButton>
 
           {/* Penanda foto ke berapa + navigasi */}
           {total > 1 && (
