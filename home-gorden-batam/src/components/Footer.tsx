@@ -3,6 +3,14 @@ import Link from 'next/link';
 import { getAllProducts } from '@/data/products';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
+import {
+  ExternalIcon,
+  FacebookIcon,
+  InstagramIcon,
+  MapPinIcon,
+  ThreadsIcon,
+  WhatsAppIcon,
+} from './icons';
 import { navLinks } from './nav-links';
 
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
@@ -61,7 +69,7 @@ export function Footer() {
             ))}
             <li>
               <Link href="/produk" className="font-medium text-accent hover:text-accent-strong">
-                Lihat Semua Katalog →
+                Lihat Semua Katalog
               </Link>
             </li>
             <li>
@@ -84,8 +92,9 @@ export function Footer() {
               <a
                 href={buildWhatsAppLink(generalMessage)}
                 {...external}
-                className="font-medium text-foreground transition-colors hover:text-accent-strong"
+                className="inline-flex items-center gap-2.5 font-medium text-foreground transition-colors hover:text-accent-strong"
               >
+                <WhatsAppIcon className="size-4 shrink-0 text-accent" />
                 WhatsApp: {siteConfig.waDisplay}
               </a>
             </li>
@@ -93,8 +102,9 @@ export function Footer() {
               <a
                 href={siteConfig.instagram}
                 {...external}
-                className="transition-colors hover:text-accent-strong"
+                className="inline-flex items-center gap-2.5 transition-colors hover:text-accent-strong"
               >
+                <InstagramIcon className="size-4 shrink-0 text-accent" />
                 Instagram: @{siteConfig.instagramHandle}
               </a>
             </li>
@@ -102,8 +112,9 @@ export function Footer() {
               <a
                 href={siteConfig.threads}
                 {...external}
-                className="transition-colors hover:text-accent-strong"
+                className="inline-flex items-center gap-2.5 transition-colors hover:text-accent-strong"
               >
+                <ThreadsIcon className="size-4 shrink-0 text-accent" />
                 Threads: @{siteConfig.threadsHandle}
               </a>
             </li>
@@ -111,19 +122,24 @@ export function Footer() {
               <a
                 href={siteConfig.facebook}
                 {...external}
-                className="transition-colors hover:text-accent-strong"
+                className="inline-flex items-center gap-2.5 transition-colors hover:text-accent-strong"
               >
+                <FacebookIcon className="size-4 shrink-0 text-accent" />
                 Facebook: {siteConfig.facebookName}
               </a>
             </li>
-            <li className="pt-1 leading-relaxed">{siteConfig.address}</li>
+            <li className="flex gap-2.5 pt-1 leading-relaxed">
+              <MapPinIcon className="mt-0.5 size-4 shrink-0 text-accent" />
+              <span>{siteConfig.address}</span>
+            </li>
             <li>
               <a
                 href={siteConfig.mapsUrl}
                 {...external}
-                className="text-xs text-accent underline underline-offset-4 hover:text-accent-strong"
+                className="inline-flex items-center gap-1.5 pl-6.5 text-xs text-accent underline underline-offset-4 hover:text-accent-strong"
               >
-                Buka Lokasi di Google Maps ↗
+                Buka Lokasi di Google Maps
+                <ExternalIcon />
               </a>
             </li>
           </ul>

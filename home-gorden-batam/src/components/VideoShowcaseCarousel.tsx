@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { projectVideos, type VideoProjectItem } from '@/data/projects';
 import { siteConfig } from '@/lib/config';
-import { ArrowIcon, WhatsAppIcon } from './icons';
+import { ArrowIcon, SpeakerIcon, WhatsAppIcon } from './icons';
 
 /**
  * Showcase Video Bergaya Melengkung (Curved Gallery Strip) & Geser Kanan-Kiri (Carousel)
@@ -292,11 +292,17 @@ export function VideoShowcaseCarousel() {
                   >
                     {/* Badge Atas: Nomor & Indikator Audio */}
                     <div className="flex w-full items-center justify-between gap-2">
-                      <span className="rounded-full border border-white/25 bg-black/50 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-white uppercase backdrop-blur-md">
-                        {video.productType}
-                      </span>
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-accent/90 px-2.5 py-1 text-[10px] font-bold text-[#12100d] shadow-sm">
-                        <span aria-hidden="true">🔊</span>
+                      {video.latest ? (
+                        <span className="rounded-full bg-accent px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#12100d] uppercase shadow-sm">
+                          Terbaru
+                        </span>
+                      ) : (
+                        <span className="rounded-full border border-white/25 bg-black/50 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-white uppercase backdrop-blur-md">
+                          {video.productType}
+                        </span>
+                      )}
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/25 bg-black/50 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md">
+                        <SpeakerIcon />
                         <span>Audio</span>
                       </span>
                     </div>

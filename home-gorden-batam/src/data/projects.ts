@@ -30,6 +30,8 @@ export interface VideoProjectItem {
   productType: string;
   roomType: string;
   location?: string;
+  /** Video kiriman terbaru, ditandai "Terbaru" dan tampil paling depan */
+  latest?: boolean;
 }
 
 function projectPaths(slug: string) {
@@ -39,8 +41,45 @@ function projectPaths(slug: string) {
   };
 }
 
-// 5 Video hasil pemasangan asli dengan audio (<= 720p, faststart)
+// Video hasil pemasangan asli dengan audio (<= 720p, faststart); video terbaru di urutan depan
 export const projectVideos: readonly VideoProjectItem[] = [
+  // Video terbaru 22 Desember 2026 (dari pemilik usaha)
+  {
+    id: 'video-06',
+    title: 'Gorden Blackout Abu-abu Gelap Plafon Tinggi',
+    description:
+      'Pemasangan gorden smokring abu-abu gelap setinggi plafon di beberapa ruangan, lengkap dengan vitrase dan roller blind.',
+    src: '/videos/video-pemasangan-gorden-06.mp4',
+    poster: '/videos/video-pemasangan-gorden-06-poster.webp',
+    productType: 'Gorden Blackout & Roller Blind',
+    roomType: 'Rumah Baru',
+    location: 'Batam', // TODO: verifikasi kawasan dengan pemilik usaha
+    latest: true,
+  },
+  {
+    id: 'video-07',
+    title: 'Gorden Smokring Cokelat Mocca & Vitrase Putih',
+    description:
+      'Gorden smokring warna cokelat mocca dipadu vitrase putih panjang di ruangan berlantai marmer dan jendela lebar.',
+    src: '/videos/video-pemasangan-gorden-07.mp4',
+    poster: '/videos/video-pemasangan-gorden-07-poster.webp',
+    productType: 'Gorden Smokring Mocca & Vitrase',
+    roomType: 'Ruang Tamu',
+    location: 'Batam', // TODO: verifikasi kawasan dengan pemilik usaha
+    latest: true,
+  },
+  {
+    id: 'video-08',
+    title: 'Gorden Abu-abu & Vitrase Krem Plafon Lampu LED',
+    description:
+      'Gorden smokring abu-abu dan vitrase krem di ruang berplafon tinggi dengan lampu LED, plus gorden kamar tidur.',
+    src: '/videos/video-pemasangan-gorden-08.mp4',
+    poster: '/videos/video-pemasangan-gorden-08-poster.webp',
+    productType: 'Gorden Smokring & Vitrase',
+    roomType: 'Ruang Keluarga & Kamar',
+    location: 'Batam', // TODO: verifikasi kawasan dengan pemilik usaha
+    latest: true,
+  },
   {
     id: 'video-01',
     title: 'Gorden Smokring Abu-abu Tua & Vitrase Ruang Tamu',

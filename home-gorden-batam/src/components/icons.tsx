@@ -53,3 +53,74 @@ export function PlusIcon({ className = 'size-5' }: IconProps) {
     </svg>
   );
 }
+
+// Ikon garis (stroke) untuk kontak di footer
+function LineIcon({ className, children }: IconProps & { children: React.ReactNode }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      {children}
+    </svg>
+  );
+}
+
+export function InstagramIcon({ className = 'size-4' }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+    </LineIcon>
+  );
+}
+
+export function ThreadsIcon({ className = 'size-4' }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <path d="M16.5 11.2c-.4-2.4-2-3.7-4.4-3.7-2.6 0-4.3 1.7-4.3 4.4s1.6 4.6 4.3 4.6c2.2 0 3.8-1.2 3.8-3 0-1.7-1.4-2.6-3.3-2.6-1.6 0-2.7.8-2.7 2 0 1.1 1 1.8 2.2 1.8 2.1 0 3.4-1.6 3.4-4.5" />
+      <path d="M19.5 7.5C18 4.6 15.4 3 12 3 6.8 3 3.5 6.6 3.5 12S6.8 21 12 21c3.9 0 6.6-1.9 7.6-5.2" />
+    </LineIcon>
+  );
+}
+
+export function FacebookIcon({ className = 'size-4' }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <path d="M15.5 3.5H13a3.5 3.5 0 0 0-3.5 3.5v3H7v3.5h2.5v7H13v-7h2.6l.4-3.5h-3V7.5a1 1 0 0 1 1-1h1.5z" />
+    </LineIcon>
+  );
+}
+
+export function MapPinIcon({ className = 'size-4' }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </LineIcon>
+  );
+}
+
+export function ExternalIcon({ className = 'size-3.5' }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+    </LineIcon>
+  );
+}
+
+export function SpeakerIcon({ className = 'size-3' }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+      <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" />
+    </LineIcon>
+  );
+}
