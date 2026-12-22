@@ -124,3 +124,32 @@ export function SpeakerIcon({ className = 'size-3' }: IconProps) {
     </LineIcon>
   );
 }
+
+export function ChevronIcon({ className = 'size-3.5' }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <path d="M9 6l6 6-6 6" />
+    </LineIcon>
+  );
+}
+
+export function GridIcon({ className = 'size-4' }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+      <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+      <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+      <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
+    </LineIcon>
+  );
+}
+
+export function QuestionIcon({ className = 'size-4' }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6" />
+      <circle cx="12" cy="17" r="0.6" fill="currentColor" />
+    </LineIcon>
+  );
+}

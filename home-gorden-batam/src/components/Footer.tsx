@@ -4,7 +4,10 @@ import { getAllProducts } from '@/data/products';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 import {
+  ChevronIcon,
   ExternalIcon,
+  GridIcon,
+  QuestionIcon,
   FacebookIcon,
   InstagramIcon,
   MapPinIcon,
@@ -46,7 +49,11 @@ export function Footer() {
           <ul className="mt-4 space-y-2 text-sm text-muted">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="transition-colors hover:text-accent-strong">
+                <a
+                  href={l.href}
+                  className="group/link inline-flex items-center gap-2 transition-colors hover:text-accent-strong"
+                >
+                  <ChevronIcon className="size-3.5 shrink-0 text-accent transition-transform group-hover/link:translate-x-0.5" />
                   {l.label}
                 </a>
               </li>
@@ -61,24 +68,37 @@ export function Footer() {
               <li key={p.slug}>
                 <Link
                   href={`/produk/${p.slug}`}
-                  className="transition-colors hover:text-accent-strong"
+                  className="group/link inline-flex items-center gap-2 transition-colors hover:text-accent-strong"
                 >
+                  <ChevronIcon className="size-3.5 shrink-0 text-accent transition-transform group-hover/link:translate-x-0.5" />
                   {p.name}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/produk" className="font-medium text-accent hover:text-accent-strong">
+              <Link
+                href="/produk"
+                className="inline-flex items-center gap-2 font-medium text-accent hover:text-accent-strong"
+              >
+                <GridIcon className="size-4 shrink-0" />
                 Lihat Semua Katalog
               </Link>
             </li>
             <li>
-              <Link href="/faq" className="transition-colors hover:text-accent-strong">
+              <Link
+                href="/faq"
+                className="inline-flex items-center gap-2 transition-colors hover:text-accent-strong"
+              >
+                <QuestionIcon className="size-4 shrink-0 text-accent" />
                 Pertanyaan Umum (FAQ)
               </Link>
             </li>
             <li>
-              <Link href="/area" className="transition-colors hover:text-accent-strong">
+              <Link
+                href="/area"
+                className="inline-flex items-center gap-2 transition-colors hover:text-accent-strong"
+              >
+                <MapPinIcon className="size-4 shrink-0 text-accent" />
                 Area Layanan se-Batam
               </Link>
             </li>

@@ -32,6 +32,10 @@ export interface VideoProjectItem {
   location?: string;
   /** Video kiriman terbaru, ditandai "Terbaru" dan tampil paling depan */
   latest?: boolean;
+  /** Durasi video dalam detik (untuk sitemap video) */
+  durationSec: number;
+  /** Tanggal video diunggah ke website (YYYY-MM-DD) */
+  addedAt: string;
 }
 
 function projectPaths(slug: string) {
@@ -51,6 +55,8 @@ export const projectVideos: readonly VideoProjectItem[] = [
       'Pemasangan gorden smokring abu-abu gelap setinggi plafon di beberapa ruangan, lengkap dengan vitrase dan roller blind.',
     src: '/videos/video-pemasangan-gorden-06.mp4',
     poster: '/videos/video-pemasangan-gorden-06-poster.webp',
+    durationSec: 78,
+    addedAt: '2026-12-22',
     productType: 'Gorden Blackout & Roller Blind',
     roomType: 'Rumah Baru',
     location: 'Batam', // TODO: verifikasi kawasan dengan pemilik usaha
@@ -63,6 +69,8 @@ export const projectVideos: readonly VideoProjectItem[] = [
       'Gorden smokring warna cokelat mocca dipadu vitrase putih panjang di ruangan berlantai marmer dan jendela lebar.',
     src: '/videos/video-pemasangan-gorden-07.mp4',
     poster: '/videos/video-pemasangan-gorden-07-poster.webp',
+    durationSec: 62,
+    addedAt: '2026-12-22',
     productType: 'Gorden Smokring Mocca & Vitrase',
     roomType: 'Ruang Tamu',
     location: 'Batam', // TODO: verifikasi kawasan dengan pemilik usaha
@@ -75,6 +83,8 @@ export const projectVideos: readonly VideoProjectItem[] = [
       'Gorden smokring abu-abu dan vitrase krem di ruang berplafon tinggi dengan lampu LED, plus gorden kamar tidur.',
     src: '/videos/video-pemasangan-gorden-08.mp4',
     poster: '/videos/video-pemasangan-gorden-08-poster.webp',
+    durationSec: 54,
+    addedAt: '2026-12-22',
     productType: 'Gorden Smokring & Vitrase',
     roomType: 'Ruang Keluarga & Kamar',
     location: 'Batam', // TODO: verifikasi kawasan dengan pemilik usaha
@@ -87,6 +97,8 @@ export const projectVideos: readonly VideoProjectItem[] = [
       'Hasil pemasangan gorden smokring warna abu-abu tua dengan lipatan gelombang simetris dan vitrase putih bersih.',
     src: '/videos/video-pemasangan-gorden-01.mp4',
     poster: '/videos/video-pemasangan-gorden-01-poster.webp',
+    durationSec: 46,
+    addedAt: '2026-10-18',
     productType: 'Gorden Smokring Abu-abu & Vitrase',
     roomType: 'Ruang Tamu',
     location: 'Batam Centre', // TODO: verifikasi kawasan dengan pemilik usaha
@@ -98,6 +110,8 @@ export const projectVideos: readonly VideoProjectItem[] = [
       'Tampilan menyeluruh pemasangan gorden blackout warna hitam arang berpadu vitrase siang yang rapi.',
     src: '/videos/video-pemasangan-gorden-02.mp4',
     poster: '/videos/video-pemasangan-gorden-02-poster.webp',
+    durationSec: 45,
+    addedAt: '2026-10-18',
     productType: 'Gorden Blackout & Vitrase',
     roomType: 'Ruang Keluarga',
     location: 'Batam', // TODO: verifikasi kawasan dengan pemilik usaha
@@ -109,6 +123,8 @@ export const projectVideos: readonly VideoProjectItem[] = [
       'Perpaduan gorden smokring warna krem hangat dengan vitrase putih bersih untuk suasana ruang yang teduh.',
     src: '/videos/video-pemasangan-gorden-03.mp4',
     poster: '/videos/video-pemasangan-gorden-03-poster.webp',
+    durationSec: 38,
+    addedAt: '2026-10-18',
     productType: 'Gorden Smokring Krem & Vitrase',
     roomType: 'Kamar Tidur',
     location: 'Batam', // TODO: verifikasi kawasan dengan pemilik usaha
@@ -120,6 +136,8 @@ export const projectVideos: readonly VideoProjectItem[] = [
       'Dokumentasi pemasangan gorden smokring abu-abu lengkap dengan poni atas pintu kayu dua daun dan vitrase.',
     src: '/videos/video-pemasangan-gorden-04.mp4',
     poster: '/videos/video-pemasangan-gorden-04-poster.webp',
+    durationSec: 28,
+    addedAt: '2026-10-18',
     productType: 'Gorden Smokring Poni Pintu & Vitrase',
     roomType: 'Pintu Utama & Ruang Tamu',
     location: 'Batam', // TODO: verifikasi kawasan dengan pemilik usaha
@@ -131,6 +149,8 @@ export const projectVideos: readonly VideoProjectItem[] = [
       'Hasil pemasangan dua pasang gorden smokring blackout warna abu-abu tua pada ruangan berplafon LED.',
     src: '/videos/video-pemasangan-gorden-05.mp4',
     poster: '/videos/video-pemasangan-gorden-05-poster.webp',
+    durationSec: 44,
+    addedAt: '2026-10-18',
     productType: 'Gorden Blackout Smokring',
     roomType: 'Ruang Keluarga Utama',
     location: 'Batam', // TODO: verifikasi kawasan dengan pemilik usaha
