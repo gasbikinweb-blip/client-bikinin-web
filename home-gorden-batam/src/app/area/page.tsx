@@ -2,12 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { ArrowIcon } from '@/components/icons';
+import { KawasanFinder } from '@/components/KawasanFinder';
 import { JsonLd } from '@/components/JsonLd';
 import { SectionHeading } from '@/components/SectionHeading';
 import { getAllAreas } from '@/data/areas';
 import { siteConfig } from '@/lib/config';
 
-const title = 'Area Layanan Pemasangan Gorden di Seluruh Batam';
+const title = 'Gorden Terdekat di 12 Kecamatan Batam';
 const description =
   'Survei & pemasangan gorden, vitrase, dan blinds gratis ke 12 kecamatan di Batam: Batam Kota, Lubuk Baja, Bengkong, Batu Ampar, Sekupang, Batu Aji, Sagulung, Sei Beduk, Nongsa, Galang, Bulang, dan Belakang Padang.';
 
@@ -57,10 +58,20 @@ export default function AreasPage() {
           <SectionHeading
             as="h1"
             eyebrow="Area Layanan"
-            title="Survei &amp; Pemasangan Gorden di Seluruh Batam"
+            title="Gorden Terdekat dari Rumah Anda di Batam"
             description={description}
           />
         </div>
+
+        <KawasanFinder
+          items={areas.flatMap((a) =>
+            [...new Set([a.name, ...a.popular, ...a.villages])].map((name) => ({
+              name,
+              areaName: a.name,
+              href: `/area/${a.slug}`,
+            })),
+          )}
+        />
 
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {areas.map((a) => (

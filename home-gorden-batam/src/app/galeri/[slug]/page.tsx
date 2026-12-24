@@ -5,21 +5,31 @@ import { notFound } from 'next/navigation';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { JsonLd } from '@/components/JsonLd';
 import { ArrowIcon, WhatsAppIcon } from '@/components/icons';
-import { projects } from '@/data/projects';
+import { AreaLinks } from '@/components/AreaLinks';
+import { ProjectLinkGrid } from '@/components/ProjectLinkGrid';
+import { getAllAreas } from '@/data/areas';
+import { getProductBySlug } from '@/data/products';
+import {
+  getProjectsByProduct,
+  projectPath,
+  projectProductSlug,
+  projects,
+  projectSlug,
+} from '@/data/projects';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: Promise<{ slug: string }> };
 
 // Satu halaman per foto proyek, dibuat saat build (static export)
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ id: p.id }));
+  return projects.map((p) => ({ slug: projectSlug(p) }));
 }
 
-function getProject(id: string) {
-  const index = projects.findIndex((p) => p.id === id);
+function getProject(slug: string) {
+  const index = projects.findIndex((p) => projectSlug(p) === slug);
   if (index < 0) return undefined;
   const total = projects.length;
   return {
@@ -32,19 +42,20 @@ function getProject(id: string) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const found = getProject((await params).id);
+  const found = getProject((await params).slug);
   if (!found) return {};
   const { item } = found;
-  const path = `/galeri/${item.id}`;
-  const title = `${item.productType} – ${item.roomType}`;
+  const path = projectPath(item);
+  const title = `${item.productType} Batam – ${item.roomType}`;
+  const description = `${item.alt}. Bisa dibuat sesuai ukuran jendela Anda, survei gratis di seluruh Batam.`;
   return {
     title,
-    description: item.alt,
+    description,
     alternates: { canonical: path },
     openGraph: {
       url: path,
       title: `${title} | ${siteConfig.name}`,
-      description: item.alt,
+      description,
       images: [{ url: item.src, alt: item.alt }],
     },
     twitter: { images: [item.src] },
@@ -52,11 +63,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProyekPage({ params }: Props) {
-  const found = getProject((await params).id);
+  const found = getProject((await params).slug);
   if (!found) notFound();
   const { item, index, total, prev, next } = found;
   const isIllustration = item.kind === 'ilustrasi';
   const location = item.location ?? 'Batam';
+  const product = getProductBySlug(projectProductSlug(item));
+  const family = getProjectsByProduct(projectProductSlug(item));
+  const at = family.findIndex((p) => p.id === item.id);
+  // Foto sejenis berikutnya, supaya tiap halaman menautkan foto yang berbeda
+  const similar = [...family.slice(at + 1), ...family.slice(0, Math.max(at, 0))].slice(0, 6);
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -73,7 +89,7 @@ export default async function ProyekPage({ params }: Props) {
         '@type': 'ListItem',
         position: 3,
         name: item.productType,
-        item: new URL(`/galeri/${item.id}`, siteConfig.url).href,
+        item: new URL(projectPath(item), siteConfig.url).href,
       },
     ],
   };
@@ -123,7 +139,7 @@ export default async function ProyekPage({ params }: Props) {
             </Link>
             <div className="flex items-center gap-2">
               <Link
-                href={`/galeri/${prev.id}`}
+                href={projectPath(prev)}
                 aria-label={`Proyek sebelumnya: ${prev.productType}`}
                 className="grid size-10 place-items-center rounded-lg border border-white/20 bg-black/50 text-white transition-colors hover:border-[#c8a98e] hover:text-[#c8a98e]"
               >
@@ -133,7 +149,7 @@ export default async function ProyekPage({ params }: Props) {
                 {index + 1} / {total}
               </span>
               <Link
-                href={`/galeri/${next.id}`}
+                href={projectPath(next)}
                 aria-label={`Proyek berikutnya: ${next.productType}`}
                 className="grid size-10 place-items-center rounded-lg border border-white/20 bg-black/50 text-white transition-colors hover:border-[#c8a98e] hover:text-[#c8a98e]"
               >
@@ -170,7 +186,7 @@ export default async function ProyekPage({ params }: Props) {
                   Pesan Model Serupa
                 </a>
                 <Link
-                  href={`/galeri/${next.id}`}
+                  href={projectPath(next)}
                   className="group inline-flex min-h-12 items-center gap-3 text-xs font-semibold tracking-[0.18em] text-white/90 uppercase transition-colors hover:text-[#c8a98e]"
                 >
                   <span className="grid size-11 place-items-center rounded-full border border-white/30 bg-white/5 transition-colors group-hover:border-[#c8a98e]">
@@ -213,6 +229,43 @@ export default async function ProyekPage({ params }: Props) {
             ))}
           </dl>
         </article>
+
+        {product && (
+          <div className="mt-14 max-w-3xl">
+            <h2 className="font-serif text-3xl font-semibold">Tentang {product.name}</h2>
+            <p className="mt-4 leading-relaxed text-foreground/90">{product.description}</p>
+            <dl className="mt-6 divide-y divide-line border-y border-line text-sm">
+              {[
+                { label: 'Bahan', value: product.specs.material },
+                { label: 'Ukuran', value: product.specs.dimensions },
+                { label: 'Pilihan warna', value: product.specs.colors.join(', ') },
+              ].map((s) => (
+                <div key={s.label} className="grid gap-1 py-3 sm:grid-cols-3 sm:gap-4">
+                  <dt className="font-medium">{s.label}</dt>
+                  <dd className="text-muted sm:col-span-2">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link
+              href={`/produk/${product.slug}`}
+              className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent"
+            >
+              Lihat {product.name} Batam <ArrowIcon className="size-4" />
+            </Link>
+          </div>
+        )}
+
+        {similar.length > 0 && product && (
+          <div className="mt-14">
+            <h2 className="font-serif text-3xl font-semibold">Foto {product.name} lainnya</h2>
+            <ProjectLinkGrid items={similar} />
+          </div>
+        )}
+
+        <div className="mt-14">
+          <h2 className="font-serif text-2xl font-semibold">Pasang gorden di wilayah Anda</h2>
+          <AreaLinks areas={getAllAreas()} />
+        </div>
       </div>
     </section>
   );

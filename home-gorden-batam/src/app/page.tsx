@@ -66,7 +66,7 @@ export default function HomePage() {
             className="animate-in mx-auto mt-6 max-w-4xl font-serif text-4xl leading-[1.08] font-medium sm:text-6xl lg:text-7xl"
             style={{ '--delay': '250ms' } as React.CSSProperties}
           >
-            Gorden Rapi dan Elegan untuk Hunian &amp; Ruang Kerja Anda di Batam
+            Gorden Batam yang Rapi dan Elegan untuk Hunian &amp; Ruang Kerja Anda
           </h1>
           <p
             className="animate-in mx-auto mt-6 max-w-2xl text-base leading-relaxed text-foreground/90 sm:text-lg"

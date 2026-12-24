@@ -7,6 +7,7 @@ import {
   latestDate,
   type ProjectFilterCategory,
   type ProjectItem,
+  projectPath,
   projects,
 } from '@/data/projects';
 import { ArrowIcon } from './icons';
@@ -98,7 +99,7 @@ export function ProjectGallery() {
                 className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface p-3 shadow-sm transition-all duration-300 hover:border-accent/50 hover:shadow-xl"
               >
                 <Link
-                  href={`/galeri/${item.id}`}
+                  href={projectPath(item)}
                   aria-label={`Lihat detail proyek ${item.productType} - ${item.roomType}`}
                   className="relative aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-2xl bg-surface-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
@@ -145,7 +146,7 @@ export function ProjectGallery() {
                 <div className=" flex flex-1 flex-col justify-between px-2 pt-4 pb-1">
                   <div>
                     <h4 className="line-clamp-1 font-serif text-xl font-semibold text-foreground transition-colors group-hover:text-accent">
-                      <Link href={`/galeri/${item.id}`}>{item.productType}</Link>
+                      <Link href={projectPath(item)}>{item.productType}</Link>
                     </h4>
                     <p className="mt-1 line-clamp-1 text-xs text-muted">
                       {item.roomType}
@@ -158,7 +159,7 @@ export function ProjectGallery() {
                       {isIllustration ? 'Referensi Desain' : 'Proyek Terpasang'}
                     </span>
                     <Link
-                      href={`/galeri/${item.id}`}
+                      href={projectPath(item)}
                       tabIndex={-1}
                       className="inline-flex items-center gap-1 font-semibold text-accent hover:underline"
                     >

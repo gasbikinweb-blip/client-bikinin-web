@@ -1,14 +1,14 @@
 import type { MetadataRoute } from 'next';
 import { getAllAreas } from '@/data/areas';
 import { getAllProducts, getProductBySlug } from '@/data/products';
-import { latestDate, projectVideos, projects } from '@/data/projects';
+import { latestDate, projectPath, projectVideos, projects } from '@/data/projects';
 import { siteConfig } from '@/lib/config';
 
 // Sitemap dibuat otomatis saat build: halaman baru, foto, dan video langsung ikut terdaftar
 export const dynamic = 'force-static';
 
 // Tanggal terakhir isi situs diperbarui; ganti saat ada perubahan konten besar
-const SITE_UPDATED = '2026-12-22';
+const SITE_UPDATED = '2026-12-24';
 
 const abs = (path: string) => new URL(path, siteConfig.url).href;
 
@@ -97,8 +97,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Satu halaman per foto proyek di galeri
   const projectPages: MetadataRoute.Sitemap = projects.map((p) => ({
-    url: abs(`/galeri/${p.id}`),
-    lastModified: p.addedAt ?? SITE_UPDATED,
+    url: abs(projectPath(p)),
+    lastModified: SITE_UPDATED,
     changeFrequency: 'yearly',
     priority: p.kind === 'proyek' ? 0.6 : 0.4,
     images: [abs(p.src)],

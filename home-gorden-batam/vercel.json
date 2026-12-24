@@ -4,6 +4,323 @@
   "buildCommand": "npm run build",
   "outputDirectory": "out",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/galeri/terbaru-2611-01",
+      "destination": "/galeri/vitrase-putih-gorden-mustard-plafon-tinggi-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/terbaru-2611-02",
+      "destination": "/galeri/roller-blinds-abu-jendela-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/terbaru-2611-03",
+      "destination": "/galeri/gorden-krem-ring-sudut-ruangan-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/terbaru-2611-04",
+      "destination": "/galeri/gorden-krem-ruang-tamu-plafon-kayu-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/terbaru-2611-05",
+      "destination": "/galeri/gorden-krem-detail-ring-plafon-kayu-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/terbaru-2611-06",
+      "destination": "/galeri/gorden-cokelat-vitrase-pintu-kaca-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/terbaru-2611-07",
+      "destination": "/galeri/gorden-cokelat-tua-vitrase-ruang-tv-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/terbaru-2611-08",
+      "destination": "/galeri/gorden-krem-pintu-ruang-tamu-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-01",
+      "destination": "/galeri/gorden-minimalis-krem-ruang-tamu-modern-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-02",
+      "destination": "/galeri/gorden-custom-krem-ruang-tamu-mewah-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-03",
+      "destination": "/galeri/gorden-minimalis-taupe-vitrase-putih-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-04",
+      "destination": "/galeri/gorden-minimalis-abu-vitrase-pintu-besar-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-05",
+      "destination": "/galeri/gorden-blackout-hitam-arang-vitrase-kamar-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-06",
+      "destination": "/galeri/horizontal-blinds-abu-dapur-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-07",
+      "destination": "/galeri/gorden-minimalis-cokelat-keemasan-pintu-kaca-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-08",
+      "destination": "/galeri/gorden-vitrase-putih-polos-minimalis-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-09",
+      "destination": "/galeri/gorden-vitrase-putih-kupu-pita-emas-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-10",
+      "destination": "/galeri/horizontal-blinds-putih-minimalis-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-11",
+      "destination": "/galeri/horizontal-blinds-krem-dapur-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-12",
+      "destination": "/galeri/horizontal-blinds-abu-detail-stik-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-13",
+      "destination": "/galeri/gorden-blackout-abu-sofa-ruang-tamu-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-14",
+      "destination": "/galeri/gorden-blackout-abu-tua-pintu-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-15",
+      "destination": "/galeri/gorden-blackout-abu-gelap-sudut-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-16",
+      "destination": "/galeri/gorden-custom-krem-vitrase-kamar-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-17",
+      "destination": "/galeri/gorden-custom-krem-ruang-tamu-mewah-batam-2",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-18",
+      "destination": "/galeri/gorden-minimalis-merah-maroon-vitrase-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-19",
+      "destination": "/galeri/gorden-minimalis-krem-hangat-ruang-keluarga-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-20",
+      "destination": "/galeri/gorden-blackout-cokelat-tua-ruang-tamu-klasik-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-21",
+      "destination": "/galeri/gorden-minimalis-cokelat-tua-vitrase-sofa-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-22",
+      "destination": "/galeri/gorden-minimalis-biru-muda-pembatas-ruang-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-23",
+      "destination": "/galeri/gorden-custom-abu-vitrase-void-tinggi-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-24",
+      "destination": "/galeri/gorden-minimalis-abu-vitrase-ruang-tamu-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-25",
+      "destination": "/galeri/gorden-minimalis-emas-dua-jendela-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-26",
+      "destination": "/galeri/gorden-custom-krem-vitrase-kamar-utama-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-27",
+      "destination": "/galeri/gorden-blackout-cokelat-vitrase-ruang-makan-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-28",
+      "destination": "/galeri/gorden-minimalis-mocca-krem-jendela-lebar-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-29",
+      "destination": "/galeri/gorden-minimalis-cokelat-susu-tanaman-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-30",
+      "destination": "/galeri/gorden-custom-emas-sudut-ruang-tamu-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-31",
+      "destination": "/galeri/gorden-blackout-abu-kebiruan-kamar-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-32",
+      "destination": "/galeri/gorden-minimalis-abu-silver-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-33",
+      "destination": "/galeri/gorden-custom-emas-poni-klasik-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-34",
+      "destination": "/galeri/gorden-minimalis-abu-vitrase-ruang-makan-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-35",
+      "destination": "/galeri/rell-besi-batang-gorden-koleksi-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-36",
+      "destination": "/galeri/rell-besi-tutup-endcup-katalog-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-37",
+      "destination": "/galeri/vertical-blinds-putih-jendela-besar-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-38",
+      "destination": "/galeri/roller-blinds-cokelat-rantai-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-39",
+      "destination": "/galeri/roller-blinds-abu-ruang-kantor-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-40",
+      "destination": "/galeri/horizontal-blinds-cokelat-kayu-detail-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-41",
+      "destination": "/galeri/gorden-blackout-cokelat-tinggi-pintu-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-42",
+      "destination": "/galeri/gorden-custom-krem-tertutup-kamar-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-43",
+      "destination": "/galeri/gorden-minimalis-cokelat-muda-tinggi-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-44",
+      "destination": "/galeri/gorden-minimalis-cokelat-terracotta-vitrase-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-45",
+      "destination": "/galeri/gorden-minimalis-cokelat-vitrase-ruang-tamu-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-46",
+      "destination": "/galeri/gorden-minimalis-emas-smokring-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-47",
+      "destination": "/galeri/gorden-minimalis-emas-vitrase-jendela-tinggi-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-48",
+      "destination": "/galeri/gorden-minimalis-krem-lantai-kayu-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-49",
+      "destination": "/galeri/gorden-minimalis-silver-vitrase-jendela-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/proyek-50",
+      "destination": "/galeri/gorden-blackout-abu-tua-vitrase-kamar-tidur-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/ilustrasi-01",
+      "destination": "/galeri/gorden-blackout-cokelat-plafon-led-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/ilustrasi-02",
+      "destination": "/galeri/gorden-custom-taupe-vitrase-tangga-lampu-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/ilustrasi-03",
+      "destination": "/galeri/gorden-custom-cokelat-tua-wardrobe-kamar-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/ilustrasi-04",
+      "destination": "/galeri/gorden-minimalis-kuning-emas-vitrase-batam",
+      "permanent": true
+    },
+    {
+      "source": "/galeri/ilustrasi-05",
+      "destination": "/galeri/gorden-custom-model-spanyol-klasik-batam",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -12,11 +329,26 @@
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com; font-src 'self'; media-src 'self'; frame-src 'self' https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
         },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(self)" },
-        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(self)"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
         {
           "key": "Strict-Transport-Security",
           "value": "max-age=63072000; includeSubDomains; preload"

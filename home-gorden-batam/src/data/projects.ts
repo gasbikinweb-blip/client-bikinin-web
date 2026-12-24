@@ -937,3 +937,56 @@ export const latestDate = projects.reduce(
   '',
 );
 export const latestProjects = projects.filter((p) => latestDate && p.addedAt === latestDate);
+
+// ---------- Alamat halaman galeri ----------
+
+/** Foto yang nama filenya tidak menggambarkan gordennya */
+const SLUG_KHUSUS: Readonly<Record<string, string>> = {
+  'proyek-50': 'gorden-blackout-abu-tua-vitrase-kamar-tidur',
+  'ilustrasi-05': 'gorden-custom-model-spanyol-klasik',
+};
+
+/** id foto -> alamat halaman, mis. "proyek-05" -> "gorden-blackout-hitam-arang-vitrase-kamar-batam" */
+const slugById: ReadonlyMap<string, string> = (() => {
+  const used = new Set<string>();
+  const map = new Map<string, string>();
+  for (const p of projects) {
+    const file = p.src.replace(/^.*\/|\.webp$/g, '');
+    const base = `${SLUG_KHUSUS[p.id] ?? file.replace(/(-2611)?-\d{2}$/, '')}-batam`;
+    let slug = base;
+    for (let n = 2; used.has(slug); n++) slug = `${base}-${n}`;
+    used.add(slug);
+    map.set(p.id, slug);
+  }
+  return map;
+})();
+
+export function projectSlug(item: ProjectItem): string {
+  return slugById.get(item.id)!;
+}
+
+export function projectPath(item: ProjectItem): string {
+  return `/galeri/${projectSlug(item)}`;
+}
+
+const PRODUK_PENUH = [
+  'vertical-blinds',
+  'horizontal-blinds',
+  'roller-blinds',
+  'rell-besi',
+  'gorden-blackout',
+  'gorden-custom',
+  'gorden-vitrase',
+] as const;
+
+/** Slug produk (src/data/products.ts) yang sesuai dengan foto ini */
+export function projectProductSlug(item: ProjectItem): string {
+  const slug = projectSlug(item);
+  if (slug.startsWith('vitrase-')) return 'gorden-vitrase';
+  return PRODUK_PENUH.find((p) => slug.startsWith(p)) ?? 'gorden-minimalis';
+}
+
+/** Foto pemasangan asli (bukan ilustrasi) untuk satu produk */
+export function getProjectsByProduct(productSlug: string): readonly ProjectItem[] {
+  return projects.filter((p) => p.kind === 'proyek' && projectProductSlug(p) === productSlug);
+}

@@ -20,7 +20,7 @@ const cormorant = Cormorant_Garamond({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Jasa Gorden Custom, Vitrase & Blinds Batam`,
+    default: `Gorden Batam: Toko Gorden, Vitrase & Blinds | ${siteConfig.name}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     locale: 'id_ID',
     url: '/',
     siteName: siteConfig.name,
-    title: `${siteConfig.name} | Jasa Gorden Custom, Vitrase & Blinds Batam`,
+    title: `Gorden Batam: Toko Gorden, Vitrase & Blinds | ${siteConfig.name}`,
     description: siteConfig.description,
     images: [
       {
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteConfig.name} | Jasa Gorden Custom, Vitrase & Blinds Batam`,
+    title: `Gorden Batam: Toko Gorden, Vitrase & Blinds | ${siteConfig.name}`,
     description: siteConfig.description,
     images: ['/brand/og-home.jpg'],
   },

@@ -3,10 +3,14 @@ import { notFound } from 'next/navigation';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { JsonLd } from '@/components/JsonLd';
 import { ProductGallery } from '@/components/ProductGallery';
+import { AreaLinks } from '@/components/AreaLinks';
 import { ProductLinkCard } from '@/components/ProductLinkCard';
+import { ProjectLinkGrid } from '@/components/ProjectLinkGrid';
 import { WaComposer } from '@/components/WaComposer';
 import { WhatsAppIcon } from '@/components/icons';
 import { getAllProducts, getCategory, getProductBySlug } from '@/data/products';
+import { getAllAreas } from '@/data/areas';
+import { getProjectsByProduct } from '@/data/projects';
 import { siteConfig } from '@/lib/config';
 import { formatPrice } from '@/lib/format';
 import { productTopics } from '@/lib/whatsapp';
@@ -45,6 +49,7 @@ export default async function ProductPage({ params }: Props) {
 
   const category = getCategory(product.category);
   const url = new URL(`/produk/${product.slug}`, siteConfig.url).href;
+  const photos = getProjectsByProduct(product.slug).slice(0, 12);
   const related = getAllProducts()
     .filter((p) => p.category === product.category && p.slug !== product.slug)
     .slice(0, 3);
@@ -163,6 +168,26 @@ export default async function ProductPage({ params }: Props) {
               />
             </div>
           </div>
+        </div>
+      </section>
+
+      {photos.length > 0 && (
+        <section aria-labelledby="judul-foto" className="border-t border-line py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <h2 id="judul-foto" className="font-serif text-3xl font-semibold">
+              Foto {product.name}
+            </h2>
+            <ProjectLinkGrid items={photos} />
+          </div>
+        </section>
+      )}
+
+      <section aria-labelledby="judul-wilayah" className="border-t border-line py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <h2 id="judul-wilayah" className="font-serif text-2xl font-semibold">
+            Pasang {product.name} di wilayah Anda
+          </h2>
+          <AreaLinks areas={getAllAreas()} />
         </div>
       </section>
 
