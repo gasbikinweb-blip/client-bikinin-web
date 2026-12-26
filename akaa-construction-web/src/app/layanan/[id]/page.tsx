@@ -7,13 +7,23 @@ import { JsonLd } from '@/components/JsonLd';
 import { CtaBand, PageHeader } from '@/components/PageParts';
 import { Process } from '@/components/Sections';
 import { WaButton } from '@/components/WaDialog';
-import { Breadcrumbs, ProjectGrid, SectionTitle } from '@/components/SeoParts';
+import {
+  AreaPills,
+  Breadcrumbs,
+  FaqList,
+  ProjectGrid,
+  SectionTitle,
+  ServiceCards,
+} from '@/components/SeoParts';
+import { SpecialtyPage } from '@/components/SpecialtyPage';
 import { faqs } from '@/data/faq';
 import { projects } from '@/data/projects';
 import { services } from '@/data/services';
 import { site } from '@/data/site';
 import { servicePages as pages } from '@/data/servicePages';
-import { breadcrumbList, pageMetadata } from '@/lib/seo';
+import { specialties } from '@/data/specialties';
+import { breadcrumbList, faqPage, pageMetadata, serviceSchema } from '@/lib/seo';
+import { serviceLinks } from '@/lib/services';
 import { serviceAsk } from '@/lib/whatsapp';
 
 // FAQ umum yang relevan untuk semua layanan (survei, RAB, progress, durasi)
@@ -22,7 +32,21 @@ const pageFaqs = [faqs[0], faqs[2], faqs[4], faqs[5]];
 type Props = { params: Promise<{ id: string }> };
 
 export const dynamicParams = false;
-export const generateStaticParams = () => pages.map((p) => ({ id: p.slug }));
+export const generateStaticParams = () => [...pages, ...specialties].map((p) => ({ id: p.slug }));
+
+// Layanan spesifik yang ditautkan dari tiap layanan utama
+const more: Record<string, readonly string[]> = {
+  'bangun-rumah': ['bangun-villa', 'beton-readymix', 'bata-merah', 'bongkar-buang-puing'],
+  renovasi: [
+    'tambah-lantai',
+    'perbaikan-atap-bocor',
+    'pasang-lantai-granit',
+    'cat-washpaint-epoxy',
+    'kanopi-gazebo',
+    'kitchen-set',
+  ],
+  'custom-interior': ['kitchen-set', 'interior-apartemen', 'interior-cafe'],
+};
 
 function load(slug: string) {
   const page = pages.find((p) => p.slug === slug);
@@ -34,7 +58,16 @@ function load(slug: string) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const d = load((await params).id);
+  const { id } = await params;
+  const sp = specialties.find((s) => s.slug === id);
+  if (sp)
+    return pageMetadata({
+      title: sp.metaTitle,
+      description: sp.metaDescription,
+      path: `/layanan/${sp.slug}`,
+      image: { src: `/og/layanan/${sp.slug}.jpg`, alt: sp.name, width: 1200, height: 630 },
+    });
+  const d = load(id);
   if (!d) return {};
   return pageMetadata({
     title: `${d.page.keyword} Cibubur & ${site.area} | AKAA Construction`,
@@ -52,7 +85,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ServicePage({ params }: Props) {
-  const d = load((await params).id);
+  const { id } = await params;
+  const sp = specialties.find((s) => s.slug === id);
+  if (sp) return <SpecialtyPage s={sp} />;
+  const d = load(id);
   if (!d) notFound();
   const { page, service, list, local } = d;
   const faqList = local ? [...local.faqs, ...pageFaqs] : pageFaqs;
@@ -64,6 +100,15 @@ export default async function ServicePage({ params }: Props) {
   return (
     <>
       <JsonLd data={breadcrumbList(crumbs)} />
+      <JsonLd data={faqPage(faqList)} />
+      <JsonLd
+        data={serviceSchema({
+          name: page.keyword,
+          description: service.description,
+          path: `/layanan/${page.slug}`,
+          areas: site.areaDetail,
+        })}
+      />
       <PageHeader
         eyebrow={`Layanan · ${site.area}`}
         title={local ? local.title : `${page.keyword} di ${site.area}`}
@@ -130,25 +175,24 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
+      <section className="mx-auto w-full max-w-7xl px-4 pt-16 sm:px-6 lg:pt-20">
+        <SectionTitle eyebrow="Lebih spesifik" title="Pilih pekerjaan yang dibutuhkan" />
+        <div className="mt-8">
+          <ServiceCards list={serviceLinks(more[page.slug] ?? [])} />
+        </div>
+      </section>
+
       <Process />
 
       <section className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="FAQ" title="Pertanyaan umum" />
-        <div className="mt-8 divide-y divide-line border-y border-line">
-          {faqList.map((f) => (
-            <details key={f.q} className="group">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold">
-                {f.q}
-                <span
-                  aria-hidden="true"
-                  className="text-xl text-accent-text transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="pb-5 leading-relaxed text-muted">{f.a}</p>
-            </details>
-          ))}
+        <FaqList list={faqList} />
+      </section>
+
+      <section className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:pb-20">
+        <SectionTitle eyebrow="Area layanan" title={`${service.name} di daerah Anda`} />
+        <div className="mt-6">
+          <AreaPills />
         </div>
       </section>
 

@@ -10,7 +10,7 @@ const items = [
 
 export function Socials({ className = '' }: { className?: string }) {
   return (
-    <ul className={`flex gap-2 ${className}`}>
+    <ul className={`flex flex-wrap gap-2 ${className}`}>
       {items.map(({ href, label, Icon }) => (
         <li key={label}>
           <a

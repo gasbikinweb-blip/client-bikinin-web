@@ -2,16 +2,25 @@ import Link from 'next/link';
 import { Logo } from './Logo';
 import { Socials } from './Socials';
 import { areas } from '@/data/areas';
-import { servicePages } from '@/data/servicePages';
-import { services } from '@/data/services';
 import { site } from '@/data/site';
+import { serviceLinks } from '@/lib/services';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
+
+const footerServices = [
+  'bangun-rumah',
+  'renovasi',
+  'custom-interior',
+  'tambah-lantai',
+  'kitchen-set',
+  'perbaikan-atap-bocor',
+];
+const footerAreas = ['cibubur', 'cileungsi', 'bogor', 'bekasi', 'depok', 'jakarta'];
 
 export function Footer() {
   return (
     <footer className="bg-night text-white/80">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
         <div>
           <Logo light />
           <p className="mt-4 max-w-xs text-sm">
@@ -40,36 +49,58 @@ export function Footer() {
         <nav aria-label="Layanan" className="text-sm">
           <p className="font-bold text-white">Layanan</p>
           <ul className="mt-1">
-            {servicePages.map((l) => (
+            {serviceLinks(footerServices).map((l) => (
               <li key={l.slug}>
                 <Link
                   href={`/layanan/${l.slug}`}
                   className="inline-flex min-h-11 items-center hover:text-accent"
                 >
-                  {services.find((s) => s.id === l.serviceId)?.name}
+                  {l.name}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href="/layanan"
+                className="inline-flex min-h-11 items-center font-bold text-accent hover:underline"
+              >
+                Semua layanan
+              </Link>
+            </li>
           </ul>
         </nav>
         <nav aria-label="Area layanan" className="text-sm">
           <p className="font-bold text-white">Area layanan</p>
           <ul className="mt-1">
-            {areas.map((a) => (
-              <li key={a.slug}>
-                <Link
-                  href={`/area/${a.slug}`}
-                  className="inline-flex min-h-11 items-center hover:text-accent"
-                >
-                  {a.name}
-                </Link>
-              </li>
-            ))}
+            {areas
+              .filter((a) => footerAreas.includes(a.slug))
+              .map((a) => (
+                <li key={a.slug}>
+                  <Link
+                    href={`/area/${a.slug}`}
+                    className="inline-flex min-h-11 items-center hover:text-accent"
+                  >
+                    {a.name}
+                  </Link>
+                </li>
+              ))}
+            <li>
+              <Link
+                href="/area"
+                className="inline-flex min-h-11 items-center font-bold text-accent hover:underline"
+              >
+                Semua area
+              </Link>
+            </li>
           </ul>
         </nav>
         <div className="text-sm">
           <p className="font-bold text-white">Ikuti kami</p>
           <Socials className="mt-3" />
+          <p className="mt-6 font-bold text-white">Sebelum membangun</p>
+          <Link href="/panduan" className="inline-flex min-h-11 items-center hover:text-accent">
+            Panduan & kalkulator
+          </Link>
         </div>
       </div>
       <p className="border-t border-white/10 px-4 py-5 text-center text-xs text-white/60">

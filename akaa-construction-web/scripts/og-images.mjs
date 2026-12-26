@@ -6,6 +6,9 @@ import sharp from 'sharp';
 import { projects, workTypeLabel } from '../src/data/projects.ts';
 import { servicePages } from '../src/data/servicePages.ts';
 import { services } from '../src/data/services.ts';
+import { areas } from '../src/data/areas.ts';
+import { guides } from '../src/data/guides.ts';
+import { specialties } from '../src/data/specialties.ts';
 
 const W = 1200;
 const H = 630;
@@ -80,7 +83,7 @@ async function card(photo, title, sub, out) {
 }
 
 await mkdir('public/og/proyek', { recursive: true });
-await mkdir('public/og/layanan', { recursive: true });
+for (const d of ['layanan', 'area', 'panduan']) await mkdir(`public/og/${d}`, { recursive: true });
 for (const p of projects)
   await card(
     p.cover.src,
@@ -102,4 +105,17 @@ for (const s of servicePages) {
       `public/og/layanan/${s.slug}.jpg`,
     );
 }
+for (const s of specialties)
+  await card(s.image, s.name, 'Free konsultasi & survei lokasi', `public/og/layanan/${s.slug}.jpg`);
+for (const a of areas) {
+  const p = projects.find((x) => x.location && a.match.some((m) => x.location.includes(m)));
+  await card(
+    (p ?? projects[0]).cover.src,
+    a.name,
+    'Bangun rumah, renovasi, interior',
+    `public/og/area/${a.slug}.jpg`,
+  );
+}
+for (const g of guides)
+  await card(g.image, g.title, 'Panduan AKAA Construction', `public/og/panduan/${g.slug}.jpg`);
 console.log(`${projects.length} proyek, ${servicePages.length} layanan`);

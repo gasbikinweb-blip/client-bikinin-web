@@ -2,8 +2,10 @@ import { JsonLd } from '@/components/JsonLd';
 import { LegacyHashRedirect } from '@/components/LegacyHashRedirect';
 import { CtaBand, FeaturedProjects } from '@/components/PageParts';
 import { Advantages, Hero, PromoBanner, Services } from '@/components/Sections';
+import { AreaLinks, GuideLinks } from '@/components/SeoParts';
 import { site } from '@/data/site';
 import { siteConfig } from '@/lib/config';
+import { businessId } from '@/lib/seo';
 
 export default function Home() {
   return (
@@ -12,6 +14,7 @@ export default function Home() {
         data={{
           '@context': 'https://schema.org',
           '@type': 'GeneralContractor',
+          '@id': businessId,
           name: siteConfig.name,
           description: siteConfig.description,
           url: siteConfig.url,
@@ -41,6 +44,8 @@ export default function Home() {
       <Services />
       <Advantages />
       <FeaturedProjects />
+      <AreaLinks />
+      <GuideLinks />
       <CtaBand />
     </>
   );

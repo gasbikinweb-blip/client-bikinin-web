@@ -1,5 +1,6 @@
 import { siteConfig } from './config';
 import { servicePages } from '@/data/servicePages';
+import type { Specialty } from '@/data/specialties';
 import type { Project, Service } from '@/data/types';
 
 // Satu-satunya pembuat link WhatsApp; semua tombol WA memakai fungsi ini
@@ -89,6 +90,22 @@ export function serviceAsk(s: Service): WaAsk {
     },
   };
 }
+
+/** Halaman layanan spesifik (/layanan/[id] dari specialties.ts) */
+export const specialtyAsk = (s: Specialty): WaAsk => ({
+  title: s.name,
+  intro: `saya ingin tanya soal ${s.ask}.`,
+  topics:
+    s.group === 'material'
+      ? [biaya, { label: 'Jadwal', text: 'Kapan bisa dijadwalkan ke lokasi saya?' }, survei]
+      : [survei, biaya, { label: 'Konsultasi', text: 'Boleh dibantu informasinya?' }],
+  card: {
+    url: new URL(`/layanan/${s.slug}`, siteConfig.url).href,
+    image: `/og/layanan/${s.slug}.jpg`,
+    title: s.name,
+    text: s.metaDescription,
+  },
+});
 
 /** Tombol umum: survei & konsultasi (opsional dengan nama area) */
 export const consultAsk = (area?: string): WaAsk => {

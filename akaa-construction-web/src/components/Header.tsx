@@ -24,7 +24,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 max-[239px]:gap-1 max-[239px]:px-2 sm:px-6">
         <Link
           href="/"
           className="flex min-h-11 items-center"
@@ -47,7 +47,7 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 max-[239px]:gap-1 max-[239px]:[&>button]:size-9">
           <ThemeToggle />
           <a
             href="/kontak#konsultasi"

@@ -1,18 +1,24 @@
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumb, pageMetadata } from '@/lib/seo';
-import Link from 'next/link';
 import { Catalog } from '@/components/Catalog';
-import { ArrowIcon } from '@/components/icons';
 import { CtaBand, PageHeader } from '@/components/PageParts';
 import { PromoBanner, Services } from '@/components/Sections';
+import { ServiceCards } from '@/components/SeoParts';
 import { projects } from '@/data/projects';
-import { servicePages } from '@/data/servicePages';
-import { services } from '@/data/services';
 import { site } from '@/data/site';
+import { specialties, specialtyGroups, type SpecialtyGroup } from '@/data/specialties';
+import { serviceLinks } from '@/lib/services';
 
 const cover = (slug: string) => projects.find((p) => p.slug === slug)?.cover;
 const headerImage = cover('renovasi-harvest-city');
+
+const inGroup = (g: SpecialtyGroup) => specialties.filter((s) => s.group === g).map((s) => s.slug);
+const groups = [
+  { title: specialtyGroups.bangun, slugs: ['bangun-rumah', 'renovasi', ...inGroup('bangun')] },
+  { title: specialtyGroups.interior, slugs: ['custom-interior', ...inGroup('interior')] },
+  { title: specialtyGroups.material, slugs: inGroup('material') },
+];
 
 export const metadata: Metadata = pageMetadata({
   title: 'Layanan Bangun Rumah, Renovasi & Interior | AKAA Construction',
@@ -33,24 +39,22 @@ export default function LayananPage() {
       />
       <PromoBanner />
       <Services />
-      {/* Link ke halaman detail tiap layanan */}
-      <nav
-        aria-label="Detail layanan"
-        className="mx-auto -mt-10 w-full max-w-7xl px-4 pb-16 sm:px-6"
+      {/* Semua halaman layanan, dikelompokkan */}
+      <section
+        aria-label="Semua layanan"
+        className="mx-auto w-full max-w-7xl space-y-12 px-4 pb-20 sm:px-6"
       >
-        <ul className="flex flex-wrap gap-3">
-          {servicePages.map((l) => (
-            <li key={l.slug}>
-              <Link
-                href={`/layanan/${l.slug}`}
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-5 font-semibold hover:border-accent"
-              >
-                {services.find((s) => s.id === l.serviceId)?.name} <ArrowIcon className="size-4" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+        {groups.map((g) => (
+          <div key={g.title}>
+            <h2 className="font-display text-2xl font-extrabold uppercase sm:text-3xl">
+              {g.title}
+            </h2>
+            <div className="mt-5">
+              <ServiceCards list={serviceLinks(g.slugs)} />
+            </div>
+          </div>
+        ))}
+      </section>
       <Catalog />
       <CtaBand />
     </>

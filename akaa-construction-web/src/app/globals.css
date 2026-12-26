@@ -239,3 +239,23 @@ details > summary::-webkit-details-marker {
     flex-wrap: wrap;
   }
 }
+
+/* Layar sangat kecil (jam pintar, ±160–259px): kata panjang boleh dipotong supaya tidak keluar kotak */
+@media (max-width: 259px) {
+  body {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 219px) {
+  header .logo-mask {
+    width: 60px;
+  }
+  main [class~='flex-1'][class~='inline-flex'] {
+    flex-basis: 100%;
+    min-width: 0;
+    padding-inline: 0.5rem;
+  }
+  main .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

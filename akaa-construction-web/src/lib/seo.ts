@@ -47,5 +47,38 @@ export function breadcrumbList(crumbs: readonly Crumb[]) {
   };
 }
 
+/** Id entitas usaha (GeneralContractor) di beranda; dirujuk halaman layanan & area */
+export const businessId = new URL('/#usaha', siteConfig.url).href;
+
+export function faqPage(faqs: readonly { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+}
+
+export function serviceSchema(s: {
+  name: string;
+  description: string;
+  path: string;
+  areas: readonly string[];
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: s.name,
+    serviceType: s.name,
+    description: s.description,
+    url: new URL(s.path, siteConfig.url).href,
+    provider: { '@type': 'GeneralContractor', '@id': businessId, name: siteConfig.name },
+    areaServed: s.areas.map((name) => ({ '@type': 'Place', name })),
+  };
+}
+
 /** Breadcrumb satu tingkat: Beranda › halaman */
 export const breadcrumb = (name: string, path: string) => breadcrumbList([{ name, path }]);
