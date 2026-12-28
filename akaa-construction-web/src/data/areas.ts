@@ -22,6 +22,20 @@ export type Area = {
   /** Layanan yang paling relevan (slug /layanan) */
   services: readonly string[];
   neighbors: readonly string[];
+  /** Isi tambahan untuk area prioritas pencarian; tetap wajib khas area itu */
+  detail?: {
+    /** Judul tab browser & hasil Google */
+    metaTitle: string;
+    description: string;
+    /** Judul besar halaman */
+    h1: string;
+    title: string;
+    paragraphs: readonly string[];
+    itemsTitle: string;
+    items: readonly string[];
+    stepsTitle: string;
+    steps: readonly { title: string; text: string }[];
+  };
 };
 
 export const areas: readonly Area[] = [
@@ -32,7 +46,7 @@ export const areas: readonly Area[] = [
     match: ['Cileungsi', 'Bogor', 'Bekasi'],
     nearby: true,
     intro:
-      'Kantor AKAA Construction ada di Ruko Fresh Market Kota Wisata, Cibubur. Dari sini kami melayani bangun rumah, renovasi, dan custom interior untuk Cibubur dan sekitarnya, dengan konsultasi dan survei lokasi gratis.',
+      'Kantor AKAA Construction ada di Ruko Fresh Market Kota Wisata, Cibubur. Sebagai kontraktor rumah di Cibubur, kami melayani bangun rumah, renovasi, dan custom interior, dengan konsultasi dan survei lokasi gratis.',
     projectsTitle: 'Proyek di sekitar Cibubur',
     covers: [
       'Kelurahan Cibubur',
@@ -65,9 +79,58 @@ export const areas: readonly Area[] = [
         q: 'Apakah survei di Cibubur dikenakan biaya?',
         a: 'Tidak. Konsultasi dan survei lokasi gratis.',
       },
+      {
+        q: 'Berapa biaya jasa kontraktor di Cibubur?',
+        a: 'Tergantung luas, jenis pekerjaan, dan material yang dipilih. Setelah survei, kami menyusun RAB agar Anda tahu rinciannya sebelum pelaksanaan dimulai.',
+      },
+      {
+        q: 'Apakah bisa memakai kontraktor untuk pekerjaan kecil?',
+        a: 'Bisa renovasi sebagian, misalnya dapur saja, perbaikan kebocoran, atau tambah satu ruang. Kirim foto kondisinya lewat WhatsApp supaya kami bisa menilai kebutuhannya.',
+      },
     ],
     services: ['renovasi', 'tambah-lantai', 'kitchen-set', 'perbaikan-atap-bocor'],
     neighbors: ['kota-wisata', 'cimanggis', 'jatisampurna', 'gunung-putri'],
+    detail: {
+      metaTitle: 'Kontraktor Cibubur: Jasa Bangun Rumah & Renovasi | AKAA',
+      description:
+        'Kontraktor di Cibubur dengan kantor di Kota Wisata. Jasa konstruksi rumah, renovasi, tambah lantai, dan interior. Free survei, RAB dibuat di awal.',
+      h1: 'Kontraktor Cibubur untuk bangun rumah & renovasi',
+      title: 'Jasa konstruksi rumah di Cibubur, dari pondasi sampai interior',
+      paragraphs: [
+        'Membangun rumah melibatkan banyak pekerjaan yang saling menunggu: struktur, atap, instalasi, lantai, cat, lalu furnitur. AKAA Construction menangani jasa konstruksi, renovasi, dan interior dalam satu tim, jadi Anda cukup membicarakan rencana dengan satu kontraktor.',
+        'Karena kantor kami di Cibubur, Anda bisa datang membawa gambar atau foto rumah, lalu melanjutkan dengan survei ke lokasi. Lingkup pekerjaan dan biayanya ditulis dalam RAB sebelum pelaksanaan, dan perkembangannya dibagikan secara berkala.',
+      ],
+      itemsTitle: 'Pekerjaan yang bisa ditangani',
+      items: [
+        'Bangun rumah baru dan villa',
+        'Renovasi sebagian atau menyeluruh',
+        'Tambah lantai dan tambah ruang',
+        'Perbaikan atap bocor dan rembesan',
+        'Pemasangan lantai granit dan keramik',
+        'Cat, washpaint, dan epoxy',
+        'Kitchen set dan custom interior',
+        'Kanopi, gazebo, dan taman',
+      ],
+      stepsTitle: 'Cara kerja kami di Cibubur',
+      steps: [
+        {
+          title: '1. Konsultasi',
+          text: 'Ceritakan rencana Anda lewat WhatsApp atau di kantor Kota Wisata. Sebutkan juga alamatnya, karena sebagian Cibubur masuk Jakarta Timur, Depok, Bekasi, atau Bogor.',
+        },
+        {
+          title: '2. Survei gratis',
+          text: 'Tim melihat lahan atau bangunan, akses jalan material, dan batas dengan rumah tetangga.',
+        },
+        {
+          title: '3. Desain & RAB',
+          text: 'Konsep dan rincian biaya disusun, lalu lingkup dan jadwal disepakati bersama.',
+        },
+        {
+          title: '4. Konstruksi & serah terima',
+          text: 'Pekerjaan berjalan dengan laporan progress berkala. Hasilnya dicek bersama sebelum diserahterimakan.',
+        },
+      ],
+    },
   },
   {
     slug: 'kota-wisata',
@@ -76,7 +139,7 @@ export const areas: readonly Area[] = [
     match: ['Cileungsi', 'Bogor', 'Bekasi'],
     nearby: true,
     intro:
-      'Kalau rumah Anda di Kota Wisata, Anda bertetangga dengan kantor kami. AKAA Construction ada di Ruko Fresh Market, Jl. Boulevard Kota Wisata, jadi diskusi bisa dimulai dengan mampir membawa denah rumah.',
+      'Kalau rumah Anda di Kota Wisata Cibubur, Anda bertetangga dengan kontraktornya. Kantor AKAA Construction ada di Ruko Fresh Market, Jl. Boulevard Kota Wisata, jadi diskusi renovasi bisa dimulai dengan mampir membawa denah rumah.',
     projectsTitle: 'Proyek terdekat dari Kota Wisata',
     covers: ['Cluster di Kota Wisata', 'Ruko Fresh Market', 'Ciangsana', 'Nagrak', 'Limusnunggal'],
     notes: [
@@ -102,9 +165,58 @@ export const areas: readonly Area[] = [
         q: 'Apa yang sebaiknya dibawa saat mampir?',
         a: 'Denah rumah bila ada, foto bagian yang ingin diubah, dan aturan renovasi dari pengelola cluster.',
       },
+      {
+        q: 'Berapa biaya renovasi rumah di Kota Wisata Cibubur?',
+        a: 'Setiap rumah berbeda, tergantung luas, bagian yang diubah, dan materialnya. Survei lokasi gratis, lalu biayanya kami tulis dalam RAB sebelum pekerjaan dimulai.',
+      },
+      {
+        q: 'Apakah bisa renovasi sambil rumah tetap ditempati?',
+        a: 'Tergantung bagian yang dikerjakan. Untuk dapur atau halaman belakang, pekerjaan bisa dibahas per tahap. Untuk ganti atap atau tambah lantai, sebaiknya siapkan tempat tinggal sementara.',
+      },
     ],
     services: ['renovasi', 'custom-interior', 'kanopi-gazebo', 'kitchen-set'],
     neighbors: ['cibubur', 'gunung-putri', 'jatisampurna', 'cileungsi'],
+    detail: {
+      metaTitle: 'Jasa Renovasi & Bangun Rumah Kota Wisata Cibubur | AKAA',
+      description:
+        'Jasa renovasi rumah di Kota Wisata Cibubur. Kantor kontraktor di Ruko Fresh Market, dekat dari cluster Anda. Free survei, RAB dibuat di awal.',
+      h1: 'Jasa renovasi & bangun rumah Kota Wisata Cibubur',
+      title: 'Renovasi rumah di Kota Wisata, kantornya satu kawasan',
+      paragraphs: [
+        'Renovasi rumah di dalam cluster lebih lancar kalau kontraktornya mudah ditemui. Dari Ruko Fresh Market, tim AKAA bisa datang ke rumah Anda untuk survei, dan Anda bisa mampir ke kantor saat ingin membahas gambar, material, atau perubahan pekerjaan.',
+        'Kami mengerjakan renovasi rumah sebagian maupun menyeluruh, bangun rumah baru, sampai interiornya. Jadi dapur, kitchen set, dan kanopi bisa direncanakan bersama, tidak dibongkar dua kali.',
+      ],
+      itemsTitle: 'Renovasi yang sering dibutuhkan rumah cluster',
+      items: [
+        'Perluasan dapur dan ruang keluarga ke belakang',
+        'Tambah lantai atau tambah kamar',
+        'Pembaruan tampak depan sesuai aturan cluster',
+        'Perbaikan atap, talang, dan rembesan dinding',
+        'Kanopi carport dan gazebo',
+        'Ganti lantai granit atau keramik',
+        'Kitchen set dan lemari custom',
+        'Cat ulang dinding dalam dan luar',
+      ],
+      stepsTitle: 'Langkah renovasi di Kota Wisata',
+      steps: [
+        {
+          title: '1. Mampir atau kirim foto',
+          text: 'Datang ke kantor di Ruko Fresh Market, atau kirim foto dan denah lewat WhatsApp.',
+        },
+        {
+          title: '2. Survei ke rumah',
+          text: 'Tim mengukur dan memeriksa kondisi bangunan. Konsultasi dan survei tidak dikenakan biaya.',
+        },
+        {
+          title: '3. RAB & izin cluster',
+          text: 'Kami menyusun desain dan RAB. Gambar itu bisa Anda pakai saat menanyakan ketentuan renovasi ke pengelola.',
+        },
+        {
+          title: '4. Pengerjaan',
+          text: 'Jadwal kerja dan pengiriman material mengikuti jam yang diizinkan. Progress dibagikan sampai serah terima.',
+        },
+      ],
+    },
   },
   {
     slug: 'gunung-putri',

@@ -8,6 +8,7 @@ import { CtaBand, PageHeader } from '@/components/PageParts';
 import {
   AreaPills,
   Breadcrumbs,
+  CheckList,
   FaqList,
   NoteGrid,
   ProjectGrid,
@@ -32,8 +33,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!a) return {};
   const title = `Jasa Bangun Rumah & Renovasi ${a.name} | AKAA`;
   return pageMetadata({
-    title: title.length > 47 ? title : `${title} Construction`,
-    description: `Kontraktor rumah di ${a.name}, melayani ${a.covers.slice(0, 3).join(', ')}, dan sekitarnya. Bangun, renovasi, interior. Free survei, RAB transparan.`,
+    title: a.detail?.metaTitle ?? (title.length > 47 ? title : `${title} Construction`),
+    description:
+      a.detail?.description ??
+      `Kontraktor rumah di ${a.name}, melayani ${a.covers.slice(0, 3).join(', ')}, dan sekitarnya. Bangun, renovasi, interior. Free survei, RAB transparan.`,
     path: `/area/${a.slug}`,
     image: { src: `/og/area/${a.slug}.jpg`, alt: `Area ${a.name}`, width: 1200, height: 630 },
   });
@@ -43,6 +46,7 @@ export default async function AreaPage({ params }: Props) {
   const a = getArea((await params).slug);
   if (!a) notFound();
   const list = projectsInArea(a);
+  const d = a.detail;
   const path = `/area/${a.slug}`;
   const crumbs = [
     { name: 'Area layanan', path: '/area' },
@@ -63,7 +67,7 @@ export default async function AreaPage({ params }: Props) {
       />
       <PageHeader
         eyebrow={a.region === a.name ? 'Area layanan' : `Area layanan · ${a.region}`}
-        title={`Jasa bangun rumah & renovasi ${a.name}`}
+        title={d?.h1 ?? `Jasa bangun rumah & renovasi ${a.name}`}
         text={a.intro}
         image={list[0]?.cover}
       />
@@ -78,6 +82,23 @@ export default async function AreaPage({ params }: Props) {
         </p>
       )}
 
+      {d && (
+        <section className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-4 pt-16 sm:px-6 lg:grid-cols-2 lg:pt-20">
+          <div className="min-w-0">
+            <SectionTitle eyebrow={`Kontraktor ${a.name}`} title={d.title} />
+            <div className="reveal mt-6 space-y-4 leading-relaxed text-muted">
+              {d.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          </div>
+          <div className="reveal min-w-0 self-start rounded-3xl border border-line bg-surface p-5 sm:p-8">
+            <h3 className="mb-6 font-display text-2xl font-extrabold uppercase">{d.itemsTitle}</h3>
+            <CheckList list={d.items} />
+          </div>
+        </section>
+      )}
+
       <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="Kondisi setempat" title={`Membangun di ${a.name}`} />
         <div className="mt-10">
@@ -88,6 +109,17 @@ export default async function AreaPage({ params }: Props) {
           {a.covers.join(', ')}.
         </p>
       </section>
+
+      {d && (
+        <section className="border-t border-line bg-surface-2/50">
+          <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
+            <SectionTitle eyebrow="Alur kerja" title={d.stepsTitle} />
+            <div className="mt-10">
+              <NoteGrid list={d.steps} />
+            </div>
+          </div>
+        </section>
+      )}
 
       {list.length > 0 && (
         <section className="border-t border-line">
