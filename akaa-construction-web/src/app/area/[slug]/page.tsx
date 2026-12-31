@@ -23,6 +23,12 @@ import { breadcrumbList, faqPage, pageMetadata, serviceSchema } from '@/lib/seo'
 import { serviceLinks } from '@/lib/services';
 import { consultAsk } from '@/lib/whatsapp';
 
+// Foto dapur tanpa tulisan bawaan video, supaya tidak bertabrakan dengan teks banner
+const cleanCover = {
+  src: '/images/proyek/renovasi-harvest-city/01-sampul.webp',
+  alt: 'Dapur hasil renovasi di Harvest City, Cileungsi',
+};
+
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
@@ -69,7 +75,7 @@ export default async function AreaPage({ params }: Props) {
         eyebrow={a.region === a.name ? 'Area layanan' : `Area layanan · ${a.region}`}
         title={d?.h1 ?? `Jasa bangun rumah & renovasi ${a.name}`}
         text={a.intro}
-        image={list[0]?.cover}
+        image={list[0]?.slug === 'renovasi-harvest-city' ? cleanCover : list[0]?.cover}
       />
       <Breadcrumbs crumbs={crumbs} />
       {a.slug === 'cibubur' && (
@@ -79,6 +85,19 @@ export default async function AreaPage({ params }: Props) {
             jasa renovasi rumah Cibubur
           </Link>{' '}
           dari AKAA: tambah lantai, dapur, atap bocor, sampai fasad.
+        </p>
+      )}
+
+      {a.slug === 'cileungsi' && (
+        <p className="mx-auto w-full max-w-7xl px-4 pt-10 text-lg leading-relaxed sm:px-6">
+          Lihat contohnya di{' '}
+          <Link
+            href="/proyek/renovasi-harvest-city"
+            className="font-semibold text-accent-text underline"
+          >
+            proyek renovasi rumah Harvest City, Cileungsi
+          </Link>
+          , lengkap dengan foto dapur dan ruangannya.
         </p>
       )}
 

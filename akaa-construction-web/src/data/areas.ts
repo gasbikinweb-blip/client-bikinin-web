@@ -265,7 +265,7 @@ export const areas: readonly Area[] = [
     region: 'Sekitar kantor',
     match: ['Cileungsi'],
     intro:
-      'Untuk renovasi rumah di Cileungsi dan Harvest City, AKAA Construction siap membantu dari survei, RAB, sampai pengerjaan selesai. Kantor kami di Cibubur, tidak jauh dari Cileungsi.',
+      'Mencari kontraktor di Cileungsi? AKAA Construction melayani bangun rumah, renovasi, dan interior di Cileungsi dan Harvest City, dari survei dan RAB sampai serah terima. Kantor kami di Kota Wisata, Cibubur, tidak jauh dari Cileungsi.',
     projectsTitle: 'Proyek kami di Cileungsi',
     covers: ['Cileungsi Kidul', 'Limusnunggal', 'Pasir Angin', 'Mekarsari', 'Dayeuh', 'Cipenjo'],
     notes: [
@@ -291,9 +291,62 @@ export const areas: readonly Area[] = [
         q: 'Bisakah renovasi dapur dulu, sisanya menyusul?',
         a: 'Bisa. Sampaikan rencana akhirnya sejak awal supaya pekerjaan tahap pertama tidak perlu dibongkar lagi.',
       },
+      {
+        q: 'Berapa biaya jasa kontraktor rumah di Cileungsi?',
+        a: 'Tergantung luas, kondisi bangunan, dan material yang dipilih. Survei ke Cileungsi gratis, lalu rinciannya kami tulis dalam RAB supaya Anda bisa menimbangnya sebelum pekerjaan dimulai.',
+      },
+      {
+        q: 'Rumah saya di dalam perumahan. Apa yang perlu disiapkan sebelum renovasi?',
+        a: 'Tanyakan ke pengelola soal surat izin renovasi, jam kerja tukang, dan tempat menaruh material. Siapkan juga denah rumah bila ada. Aturannya bisa berbeda di tiap perumahan.',
+      },
+      {
+        q: 'Apakah kontraktor AKAA juga menerima bangun rumah dari tanah kosong di Cileungsi?',
+        a: 'Ya. Kirim lokasi, ukuran tanah, dan perkiraan kebutuhan ruangnya. Saat survei, tim melihat kondisi tanah, akses material, dan batas lahan sebelum desain dan RAB disusun.',
+      },
     ],
-    services: ['renovasi', 'kitchen-set', 'tambah-lantai', 'bata-merah'],
+    services: ['renovasi', 'kitchen-set', 'tambah-lantai', 'bongkar-buang-puing'],
     neighbors: ['harvest-city', 'jonggol', 'gunung-putri', 'kota-wisata'],
+    detail: {
+      metaTitle: 'Kontraktor Cileungsi: Bangun & Renovasi Rumah | AKAA',
+      description:
+        'Kontraktor rumah di Cileungsi dan Harvest City. Bangun rumah, renovasi dapur, tambah lantai, dan interior. Free survei, RAB dibuat di awal.',
+      h1: 'Kontraktor Cileungsi untuk bangun rumah & renovasi',
+      title: 'Kontraktor rumah yang sudah mengerjakan proyek di Cileungsi',
+      paragraphs: [
+        'Pada 2026 kami merenovasi rumah di Perumahan Harvest City, Cileungsi. Dapurnya dibuat dengan meja beton dan backsplash granit, lalu ruangan rumahnya dirapikan. Dokumentasi kami mencatat dapur pada 21 Agustus dan renovasi selesai pada 5 September 2026.',
+        'Kebutuhan rumah di Cileungsi beragam. Ada yang ingin memperluas rumah perumahan yang sudah ditempati, ada juga yang mulai dari tanah kosong. Untuk keduanya, struktur, atap, instalasi, sampai interior ditangani satu tim, jadi Anda cukup berurusan dengan satu kontraktor.',
+      ],
+      itemsTitle: 'Pekerjaan yang kami tangani di Cileungsi',
+      items: [
+        'Bangun rumah baru dari tanah kosong',
+        'Perluasan dapur dan area belakang',
+        'Tambah lantai dan tambah kamar',
+        'Perbaikan atap bocor dan rembesan',
+        'Ganti lantai granit atau keramik',
+        'Kitchen set dan lemari custom',
+        'Kanopi carport',
+        'Bongkar bangunan lama dan buang puing',
+      ],
+      stepsTitle: 'Cara kerja kami di Cileungsi',
+      steps: [
+        {
+          title: '1. Kirim foto & lokasi',
+          text: 'Kirim foto rumah atau tanah lewat WhatsApp, lengkap dengan nama perumahan atau desanya, supaya kunjungan mudah dijadwalkan.',
+        },
+        {
+          title: '2. Survei gratis',
+          text: 'Tim mengukur, memeriksa struktur yang ada, dan melihat jalan masuk truk material sampai ke depan rumah.',
+        },
+        {
+          title: '3. Desain & RAB',
+          text: 'Rencana akhir dibahas dulu, lalu pekerjaan dibagi per tahap bila perlu. Setiap tahap punya rincian biayanya.',
+        },
+        {
+          title: '4. Pengerjaan & serah terima',
+          text: 'Progress dibagikan berkala lewat foto. Setelah selesai, hasilnya dicek bersama sebelum diserahterimakan.',
+        },
+      ],
+    },
   },
   {
     slug: 'harvest-city',

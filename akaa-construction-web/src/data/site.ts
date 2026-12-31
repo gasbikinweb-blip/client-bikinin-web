@@ -2,6 +2,7 @@
 
 export const site = {
   brand: 'AKAA',
+  socialName: 'AKAA Official', // nama di Instagram, Threads, dan TikTok
   legalName: 'Aneka Kreasi Abadi', // TODO: konfirmasi badan usaha (PT/CV)
   subtitle: 'Construction & Interior',
   tagline: 'Mari ciptakan cerita di setiap sudut rumah Anda',

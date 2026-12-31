@@ -95,7 +95,7 @@ export function Footer() {
           </ul>
         </nav>
         <div className="text-sm">
-          <p className="font-bold text-white">Ikuti kami</p>
+          <p className="font-bold text-white">Ikuti AKAA Official</p>
           <Socials className="mt-3" />
           <p className="mt-6 font-bold text-white">Sebelum membangun</p>
           <Link href="/panduan" className="inline-flex min-h-11 items-center hover:text-accent">

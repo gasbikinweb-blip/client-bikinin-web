@@ -11,8 +11,8 @@ const cover = (slug: string) => projects.find((p) => p.slug === slug)?.cover;
 const headerImage = cover('sn-house-rancamaya');
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Tentang AKAA Construction | Kontraktor Rumah Cibubur',
-  description: `Profil AKAA Construction (${site.legalName}), jasa bangun rumah, renovasi, dan interior di ${site.area}.`,
+  title: 'AKAA Official | Tentang AKAA Construction Cibubur',
+  description: `${site.socialName} adalah akun resmi AKAA Construction (${site.legalName}), jasa bangun rumah, renovasi, dan interior di ${site.area}.`,
   path: '/tentang',
   image: headerImage,
 });
@@ -39,6 +39,11 @@ export default function TentangPage() {
           <p>
             AKAA Construction melayani jasa bangun rumah, renovasi, dan interior di {site.area}:{' '}
             {site.areaDetail.join(', ')}.
+          </p>
+          <p>
+            Di Instagram, Threads, dan TikTok, Anda bisa menemukan kami dengan nama{' '}
+            <strong className="text-foreground">{site.socialName}</strong>. Di sana kami membagikan
+            foto dan video progress pekerjaan.
           </p>
           <p>Kantor kami di {site.office}.</p>
         </div>

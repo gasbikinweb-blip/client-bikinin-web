@@ -16,6 +16,7 @@ export default function Home() {
           '@type': 'GeneralContractor',
           '@id': businessId,
           name: siteConfig.name,
+          alternateName: [site.socialName, 'AKAA', site.legalName],
           description: siteConfig.description,
           url: siteConfig.url,
           telephone: `+${siteConfig.waNumber}`,
