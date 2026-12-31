@@ -14,6 +14,10 @@ export type Guide = {
   answer: string;
   sections: readonly { title: string; body: readonly string[]; list?: readonly string[] }[];
   tool?: 'bata' | 'beton';
+  /** Foto proyek, tampil setelah jawaban singkat */
+  photos?: readonly { src: string; alt: string; width: number; height: number }[];
+  /** Tautan ke halaman proyek dan area terkait */
+  links?: readonly { href: string; label: string }[];
   sources?: readonly { label: string; url: string }[];
   /** Slug layanan terkait */
   services: readonly string[];
@@ -23,6 +27,90 @@ const foto = (slug: string, n: string) => `/images/proyek/${slug}/${n}.webp`;
 const updated = '2026-12-26';
 
 export const guides: readonly Guide[] = [
+  {
+    slug: 'renovasi-dapur-harvest-city',
+    title: 'Renovasi dapur di Harvest City, Cileungsi',
+    metaTitle: 'Renovasi Dapur Harvest City Cileungsi: Cerita Proyek | AKAA',
+    description:
+      'Cerita renovasi dapur di Harvest City, Cileungsi: meja beton bentuk L, backsplash granit abu-abu, dan hal yang perlu diputuskan sebelum mulai.',
+    updated: '2026-12-31',
+    image: foto('renovasi-harvest-city', '01-sampul'),
+    answer:
+      'Dapur di Perumahan Harvest City ini dibuat dengan meja beton bentuk L dan backsplash granit abu-abu. Kami memotret dapurnya pada 21 Agustus 2026, dan seluruh renovasi rumahnya selesai pada 5 September 2026.',
+    photos: [
+      {
+        src: foto('renovasi-harvest-city', '01-sampul'),
+        alt: 'Meja dapur bentuk L dengan kompor tanam, bak cuci, dan backsplash granit abu-abu',
+        width: 720,
+        height: 356,
+      },
+      {
+        src: foto('renovasi-harvest-city', '02'),
+        alt: 'Lorong rumah setelah renovasi di Perumahan Harvest City',
+        width: 848,
+        height: 478,
+      },
+      {
+        src: foto('renovasi-harvest-city', '03'),
+        alt: 'Plafon dan dinding ruangan setelah renovasi selesai',
+        width: 848,
+        height: 478,
+      },
+    ],
+    sections: [
+      {
+        title: 'Yang dikerjakan di rumah ini',
+        body: [
+          'Lingkupnya renovasi dapur, lalu perapian ruangan rumah. Dapurnya mengikuti sudut ruangan, jadi area memasak dan area mencuci berada di dua sisi yang berbeda.',
+        ],
+        list: [
+          'Meja dapur beton bentuk L.',
+          'Backsplash granit abu-abu di belakang kompor dan bak cuci.',
+          'Kompor tanam dua tungku di satu sisi, bak cuci di sisi lainnya.',
+          'Stopkontak di dinding, di atas permukaan meja.',
+          'Perapian lorong, dinding, dan plafon ruangan.',
+        ],
+      },
+      {
+        title: 'Kenapa meja beton perlu direncanakan dari awal',
+        body: [
+          'Meja beton menyatu dengan bangunan. Setelah dicor, ukuran lubang kompor, letak bak cuci, dan jalur pipanya sulit digeser. Karena itu, kompor dan bak cuci sebaiknya sudah dipilih sebelum meja dikerjakan, minimal ukurannya sudah pasti.',
+          'Kelebihannya, meja beton kokoh dan ruang di bawahnya bisa dibiarkan terbuka dulu. Pintu lemari bawah dapat menyusul bila dananya dibagi bertahap.',
+        ],
+      },
+      {
+        title: 'Fungsi backsplash di dapur',
+        body: [
+          'Dinding di belakang kompor dan bak cuci paling sering terkena minyak dan air. Lapisan granit lebih mudah dilap daripada dinding cat. Tentukan tingginya sejak awal, supaya letak stopkontak dan lemari atas tidak bertabrakan dengan potongan granit.',
+        ],
+      },
+      {
+        title: 'Kalau rumah Anda juga di Harvest City',
+        body: ['Siapkan hal berikut sebelum survei, supaya pembahasannya langsung ke inti.'],
+        list: [
+          'Foto dapur dari dua sudut, termasuk dinding belakang.',
+          'Ukuran ruangan, walaupun masih perkiraan.',
+          'Model kompor dan bak cuci yang diinginkan.',
+          'Syarat renovasi dari pengelola: surat izin, jam kerja tukang, dan tempat menaruh material.',
+          'Rencana jangka panjang, misalnya ingin menutup area belakang atau tambah lantai.',
+        ],
+      },
+      {
+        title: 'Berapa lama dan berapa biayanya?',
+        body: [
+          'Lama dan biayanya bergantung pada ukuran dapur, bahan meja dan dinding, serta perubahan pipa dan listrik. Tanggal di atas hanya catatan foto proyek ini, bukan patokan untuk rumah lain.',
+          'Survei lokasi gratis. Setelah itu rinciannya kami tulis dalam RAB, jadi Anda bisa melihat bagian mana yang ingin dikerjakan dulu.',
+        ],
+      },
+    ],
+    links: [
+      { href: '/proyek/renovasi-harvest-city', label: 'Proyek renovasi rumah Harvest City' },
+      { href: '/area/harvest-city', label: 'Kontraktor di Harvest City' },
+      { href: '/area/cileungsi', label: 'Kontraktor Cileungsi' },
+      { href: '/panduan/tips-renovasi-dapur', label: 'Panduan ukuran dan bahan dapur' },
+    ],
+    services: ['kitchen-set', 'renovasi', 'custom-interior'],
+  },
   {
     slug: 'cara-memilih-kontraktor',
     title: 'Cara memilih kontraktor rumah',

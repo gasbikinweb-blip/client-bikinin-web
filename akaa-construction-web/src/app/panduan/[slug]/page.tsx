@@ -1,5 +1,7 @@
 // Halaman panduan (data: src/data/guides.ts)
 import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Calculator } from '@/components/Calculator';
 import { JsonLd } from '@/components/JsonLd';
@@ -77,6 +79,23 @@ export default async function GuidePage({ params }: Props) {
         </p>
         <p className="mt-4 text-xl leading-relaxed font-semibold sm:text-2xl">{g.answer}</p>
         {g.tool && <Calculator type={g.tool} />}
+        {g.photos && (
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {g.photos.map((p, i) => (
+              <figure key={p.src} className={i === 0 ? 'min-w-0 sm:col-span-2' : 'min-w-0'}>
+                <Image
+                  src={p.src}
+                  alt={p.alt}
+                  width={p.width}
+                  height={p.height}
+                  sizes="(min-width: 768px) 720px, 100vw"
+                  className="h-auto w-full rounded-3xl"
+                />
+                <figcaption className="mt-2 text-sm text-muted">{p.alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
         {g.sections.map((s) => (
           <section key={s.title} className="mt-12">
             <h2 className="font-display text-2xl leading-tight font-extrabold [overflow-wrap:anywhere] sm:text-3xl">
@@ -96,6 +115,23 @@ export default async function GuidePage({ params }: Props) {
             )}
           </section>
         ))}
+        {g.links && (
+          <section className="mt-12 border-t border-line pt-6">
+            <h2 className="font-bold">Baca juga</h2>
+            <ul className="mt-2">
+              {g.links.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="inline-flex min-h-11 items-center text-accent-text underline"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {g.sources && (
           <section className="mt-12 border-t border-line pt-6">
             <h2 className="font-bold">Sumber</h2>

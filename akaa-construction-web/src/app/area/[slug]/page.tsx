@@ -88,7 +88,7 @@ export default async function AreaPage({ params }: Props) {
         </p>
       )}
 
-      {a.slug === 'cileungsi' && (
+      {(a.slug === 'cileungsi' || a.slug === 'harvest-city') && (
         <p className="mx-auto w-full max-w-7xl px-4 pt-10 text-lg leading-relaxed sm:px-6">
           Lihat contohnya di{' '}
           <Link
@@ -97,7 +97,14 @@ export default async function AreaPage({ params }: Props) {
           >
             proyek renovasi rumah Harvest City, Cileungsi
           </Link>
-          , lengkap dengan foto dapur dan ruangannya.
+          , atau baca{' '}
+          <Link
+            href="/panduan/renovasi-dapur-harvest-city"
+            className="font-semibold text-accent-text underline"
+          >
+            cerita renovasi dapurnya
+          </Link>
+          .
         </p>
       )}
 
