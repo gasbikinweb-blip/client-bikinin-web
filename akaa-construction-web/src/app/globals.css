@@ -259,3 +259,33 @@ details > summary::-webkit-details-marker {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Garis timeline progress: garis dasar + garis kuning yang terisi mengikuti scroll */
+.progress-rail::before,
+.progress-rail::after {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0;
+  left: 7px;
+  width: 2px;
+  background: var(--color-line);
+}
+.progress-rail::after {
+  background: var(--color-accent);
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .progress-rail::after {
+      animation: progress-isi linear both;
+      animation-timeline: view();
+      animation-range: entry 30% exit 20%;
+    }
+  }
+}
+@keyframes progress-isi {
+  from {
+    transform: scaleY(0);
+  }
+}

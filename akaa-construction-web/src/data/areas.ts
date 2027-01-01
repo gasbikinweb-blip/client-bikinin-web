@@ -285,7 +285,7 @@ export const areas: readonly Area[] = [
     faqs: [
       {
         q: 'Apakah AKAA pernah mengerjakan rumah di Cileungsi?',
-        a: 'Pernah. Salah satunya renovasi rumah di Perumahan Harvest City: dapur dengan meja beton dan backsplash granit, selesai September 2026.',
+        a: 'Pernah. Salah satunya renovasi rumah di Perumahan Harvest City: dapur dengan meja beton dan backsplash granit, selesai September 2026. Pada Desember 2026 kami juga mengerjakan renovasi dapur dan bench di perumahan yang sama.',
       },
       {
         q: 'Bisakah renovasi dapur dulu, sisanya menyusul?',
@@ -354,7 +354,7 @@ export const areas: readonly Area[] = [
     region: 'Sekitar kantor',
     match: ['Harvest City'],
     intro:
-      'Kami sudah pernah merenovasi rumah di Perumahan Harvest City: dapur dengan meja beton dan backsplash granit abu-abu, lalu lorong dan ruangannya dirapikan. Foto hasilnya bisa Anda lihat di bawah.',
+      'Kami sudah pernah merenovasi rumah di Perumahan Harvest City: dapur dengan meja beton dan backsplash granit abu-abu, lalu lorong dan ruangannya dirapikan. Sejak Desember 2026 ada satu lagi yang sedang berjalan: renovasi dapur sekaligus pembuatan bench permanen. Fotonya bisa Anda lihat di bawah.',
     projectsTitle: 'Proyek kami di Harvest City',
     covers: ['Cluster di Harvest City', 'Cileungsi', 'Setu', 'Jalan Transyogi'],
     notes: [

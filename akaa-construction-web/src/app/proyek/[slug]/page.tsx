@@ -2,11 +2,11 @@
 // Semua kartu proyek di situs mengarah ke sini; pratinjau pesan WhatsApp ada di dalam halaman (#tanya-proyek).
 // Hero: ProjectShowcase (foto besar + judul, pilihan foto, info proyek).
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { CheckIcon } from '@/components/icons';
 import { JsonLd } from '@/components/JsonLd';
 import { CtaBand } from '@/components/PageParts';
+import { ProgressTimeline } from '@/components/ProgressTimeline';
 import { ProjectShowcase } from '@/components/ProjectShowcase';
 import { Breadcrumbs, ProjectGrid, SectionTitle } from '@/components/SeoParts';
 import { advantages } from '@/data/advantages';
@@ -160,36 +160,7 @@ export default async function ProjectPage({ params }: Props) {
               title="Timeline pengerjaan"
               text={`${p.progress.length} update progress dari ${longDate(p.progress[0]!.date)} sampai ${longDate(p.progress[p.progress.length - 1]!.date)}.`}
             />
-            <ol className="mt-10 max-w-3xl border-l-2 border-line">
-              {p.progress.map((u, idx) => (
-                <li key={`${u.date}-${idx}`} className="reveal relative pb-10 pl-6 last:pb-0">
-                  <span className="absolute top-1.5 -left-[7px] size-3 rounded-full border-2 border-surface bg-accent" />
-                  <p className="text-xs font-bold tracking-widest text-muted uppercase">
-                    <time dateTime={u.date}>{longDate(u.date)}</time>
-                  </p>
-                  <h3 className="mt-1 text-lg font-bold">{u.stage}</h3>
-                  {u.note && <p className="mt-1 text-muted">{u.note}</p>}
-                  {u.images && (
-                    <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                      {u.images.map((x) => (
-                        <li
-                          key={x.src}
-                          className="relative aspect-[4/3] overflow-hidden rounded-xl bg-surface-2"
-                        >
-                          <Image
-                            src={x.thumb}
-                            alt={x.alt}
-                            fill
-                            sizes="(min-width: 640px) 240px, 45vw"
-                            className="object-cover"
-                          />
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ol>
+            <ProgressTimeline updates={p.progress} status={p.status} />
           </div>
         </section>
       )}
