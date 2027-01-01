@@ -1,0 +1,280 @@
+@import 'tailwindcss';
+
+/* Mode gelap mengikuti atribut data-theme di <html> (dipasang public/theme-init.js) */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Dua kolom di beranda: layar lebar, atau HP yang dimiringkan */
+@custom-variant lebar {
+  @media (min-width: 1024px), ((min-width: 640px) and (max-height: 520px)) {
+    @slot;
+  }
+}
+
+/*
+ * Palet tema: krem hangat, cokelat walnut tua, dan aksen kuningan.
+ * Teks putih di atas tombol karamel (kontras >= 4.5:1).
+ */
+:root {
+  color-scheme: light;
+  --background: #f5f0e8;
+  --surface: #fbf8f2;
+  --surface-2: #ebe2d4;
+  --foreground: #2a1d14;
+  --muted: #6b5d50;
+  --line: rgb(42 29 20 / 0.13);
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-text: #7c4f24;
+  --accent-soft: #efe0cc;
+  --gold: #c9a36a;
+  --ink: #2a1d14;
+  --ink-2: #3a2a1e;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #16100b;
+  --surface: #1f1710;
+  --surface-2: #2a2017;
+  --foreground: #f3ebe0;
+  --muted: #b3a796;
+  --line: rgb(243 235 224 / 0.12);
+  --accent: #d39a5e;
+  --accent-ink: #16100b;
+  --accent-text: #e0ac74;
+  --accent-soft: #2e2216;
+  --gold: #c9a36a;
+  --ink: #0f0a06;
+  --ink-2: #1f1710;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-gold: var(--gold);
+  --color-wa: #1f7a45;
+  --font-sans: var(--font-teks);
+  --font-display: var(--font-judul);
+}
+
+html {
+  /* Dasar 17px: lebih nyaman dibaca, terutama untuk pengunjung yang lebih senior */
+  font-size: 106.25%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Layar sangat lebar (2K sampai 8K dan seterusnya): semua ukuran rem ikut layar.
+   Batas tinggi menjaga monitor super lebar (21:9, 32:9) tetap wajar. */
+@media (min-width: 2125px) {
+  html {
+    font-size: max(106.25%, min(0.8vw, 1.42vh));
+  }
+}
+/* Layar sangat kecil (jam tangan, HP mini): tata letak 240px dikecilkan utuh */
+@media (max-width: 240px) {
+  html {
+    font-size: 7vw;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+/* Judul section yang ikut membesar mulus dari HP kecil sampai layar besar */
+.h-section {
+  font-family: var(--font-judul);
+  font-size: clamp(1.75rem, 1.05rem + 2.7vw, 3.6rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.lift {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-4px);
+  }
+  .zoom-img img {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .zoom-img:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* Progress bar story */
+@keyframes story-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(31 122 69 / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgb(31 122 69 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(31 122 69 / 0);
+  }
+}
+.wa-pulse {
+  animation: wa-pulse 2.4s infinite;
+}
+.animate-in {
+  animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) backwards;
+}
+.fade-swap {
+  animation: fade-in 0.5s ease;
+}
+
+.reveal-ready .reveal:not(.is-visible) {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* Judul: Marcellus hanya punya satu ketebalan, jadi jangan ditebalkan atau dimiringkan oleh browser */
+.font-display,
+.h-section {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-synthesis: none;
+}
+.font-display em,
+.h-section em {
+  font-style: normal;
+  font-weight: inherit;
+}
+
+/* Kertas milimeter di belakang gambar ukuran (bagian kontak) */
+.kertas-ukur {
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 1rem,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 1rem 100%,
+    var(--surface);
+}
+
+/* Foto geser di beranda: isi kiri sejajar dengan .wrap, foto menempel ke tepi kanan layar */
+.tepi-kiri {
+  padding-left: max(clamp(1rem, 4vw, 3rem), calc((100vw - 90rem) / 2 + 3rem));
+}
+@property --geser {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+/* Saat halaman dibuka: mulai dari gambar desain, lalu garis bergeser membuka hasil jadi */
+@keyframes geser-awal {
+  from {
+    --geser: 100%;
+  }
+}
+.geser-awal {
+  animation: geser-awal 1.8s cubic-bezier(0.65, 0, 0.2, 1) 0.5s backwards;
+}
+
+/* Kutipan: tepi atas dan bawah diagonal, menumpuk sedikit di atas section sebelum dan sesudahnya */
+.miring {
+  --lereng: min(5vw, 4.25rem);
+  margin-block: calc(var(--lereng) * -1);
+  clip-path: polygon(0 var(--lereng), 100% 0, 100% calc(100% - var(--lereng)), 0 100%);
+}
+.miring figure > * {
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
