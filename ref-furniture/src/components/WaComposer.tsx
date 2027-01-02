@@ -3,6 +3,7 @@
 // Form tanya via WhatsApp: pilih topik + isian opsional, pratinjau pesan ala chat WA, lalu kirim.
 import { useState } from 'react';
 import { CheckIcon, WhatsAppIcon } from './icons';
+import { linkTitik, TombolLokasi, type Titik } from './TombolLokasi';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 
@@ -34,6 +35,7 @@ export function WaComposer({
   const [topic, setTopic] = useState(topics[0]?.id ?? '');
   const [a, setA] = useState('');
   const [b, setB] = useState('');
+  const [titik, setTitik] = useState<Titik | null>(null);
   const [copied, setCopied] = useState(false);
   const [to, setTo] = useState(numbers[0]!.id);
   const target = numbers.find((n) => n.id === to) ?? numbers[0]!;
@@ -42,7 +44,10 @@ export function WaComposer({
   const lines = [`Halo ${siteConfig.name}, ${intro}${t ? ` ${t.ask}` : ''}`];
   if (a.trim()) lines.push(`${fieldKeys[0]}: ${a.trim()}`);
   if (b.trim()) lines.push(`${fieldKeys[1]}: ${b.trim()}`);
-  const msg = link ? [...lines, '', link].join('\n') : lines.join('\n');
+  // Link proyek harus lebih dulu: WhatsApp membuat kartu pratinjau dari link pertama di pesan
+  if (link) lines.push('', link);
+  if (titik) lines.push('', `Titik lokasi saya: ${linkTitik(titik)}`);
+  const msg = lines.join('\n');
 
   const copy = async () => {
     try {
@@ -80,6 +85,9 @@ export function WaComposer({
             <span className="sr-only">{fields[1]}</span>
             <input value={b} onChange={(e) => setB(e.target.value)} placeholder={fields[1]} maxLength={120} className={field} />
           </label>
+        </div>
+        <div className="mt-3">
+          <TombolLokasi titik={titik} onChange={setTitik} />
         </div>
 
         {numbers.length > 1 && (

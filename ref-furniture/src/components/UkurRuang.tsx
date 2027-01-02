@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBed, faDoorClosed, faKitchenSet, faStore, faTv } from '@fortawesome/free-solid-svg-icons';
 import { useState } from 'react';
 import { WhatsAppIcon } from './icons';
+import { linkTitik, TombolLokasi, type Titik } from './TombolLokasi';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 
@@ -109,6 +110,7 @@ export function UkurRuang() {
   const [panjang, setPanjang] = useState('');
   const [tinggi, setTinggi] = useState('');
   const [lokasi, setLokasi] = useState('');
+  const [titik, setTitik] = useState<Titik | null>(null);
   const p = keMeter(panjang);
   const t = keMeter(tinggi);
   const nama = pilihan.find((x) => x.id === jenis)!.label;
@@ -117,6 +119,7 @@ export function UkurRuang() {
     `Halo ${siteConfig.name}, saya ingin membuat ${nama.toLowerCase().replace('tv', 'TV')}.`,
     ukuran && `Perkiraan ukuran: ${ukuran}`,
     lokasi.trim() && `Lokasi: ${lokasi.trim()}`,
+    titik && `Titik lokasi saya: ${linkTitik(titik)}`,
     'Boleh dibantu perkiraan harganya?',
   ]
     .filter(Boolean)
@@ -154,6 +157,9 @@ export function UkurRuang() {
             Lokasi rumah / usaha
             <input value={lokasi} onChange={(e) => setLokasi(e.target.value)} maxLength={80} placeholder="Contoh: Wates" className={isian} />
           </label>
+          <div className="min-w-0 min-[340px]:col-span-2 sm:col-span-1">
+            <TombolLokasi titik={titik} onChange={setTitik} />
+          </div>
         </div>
       </div>
 
