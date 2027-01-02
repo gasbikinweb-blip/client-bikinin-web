@@ -85,6 +85,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Sengaja sinkron agar tema terpasang sebelum halaman digambar; file kecil & lokal */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/theme-init.js" />
+        {/* Statistik pengunjung Vercel, tanpa cookie. Alamat ini hanya ada di hosting Vercel */}
+        <script defer src="/_vercel/insights/script.js" />
       </head>
       <body className="flex min-h-dvh flex-col font-sans antialiased">
         <a
